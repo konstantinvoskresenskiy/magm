@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Магматические породы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>/* Layout: разрез-конспект — липкая лента разделов сверху, длинные разделы, у каждой группы пород свой литологический крап (условные знаки геологических колонок) */
+:root{
+  --bg:#f2f3f0; --paper:#fbfbf9; --fg:#1d2327; --muted:#5b666a; --line:#d4d9d5;
+  --rust:#94461a; --rust-soft:#f2e2d4; --sea:#2b6766; --sea-soft:#d9eae8; --warn:#a1302a; --warn-soft:#f6e1de;
+  --pat:#1d2327; --pat-bg:#e9ebe6;
+  --display:"Alegreya",Georgia,serif; --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif; --mono:"IBM Plex Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141819; --paper:#1b2123; --fg:#e3e8e6; --muted:#9aa6a9; --line:#2e383b;
+  --rust:#e39a62; --rust-soft:#3b2a1d; --sea:#73c4bf; --sea-soft:#163332; --warn:#ee8b80; --warn-soft:#3c2220;
+  --pat:#cfd6d4; --pat-bg:#232b2d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141819; --paper:#1b2123; --fg:#e3e8e6; --muted:#9aa6a9; --line:#2e383b;
+  --rust:#e39a62; --rust-soft:#3b2a1d; --sea:#73c4bf; --sea-soft:#163332; --warn:#ee8b80; --warn-soft:#3c2220;
+  --pat:#cfd6d4; --pat-bg:#232b2d; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:16px;padding-block:0 72px}
+h1,h2,h3{font-family:var(--display);font-weight:700;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(34px,6vw,58px);margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px}
+h3{font-size:21px;margin:24px 0 6px}
+h4{font-family:var(--body);font-size:15px;margin:14px 0 4px}
+p{margin:0 0 10px;max-width:74ch}
+a{color:var(--sea)}
+b,strong{font-weight:600}
+.lead{color:var(--muted);font-size:17.5px;max-width:70ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--rust)}
+.mono{font-family:var(--mono)}
+code{font-family:var(--mono);font-size:.9em;background:var(--sea-soft);padding:1px 5px;border-radius:4px}
+ul,ol{padding-left:22px;margin:4px 0 12px;max-width:78ch}
+li{margin:3px 0}
+
+header.top{padding-block:36px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.column{display:flex;flex-direction:column;width:92px;border:1.5px solid var(--fg);border-radius:2px;overflow:hidden}
+.column svg{display:block;width:100%;height:22px}
+.column svg.th{height:34px}
+@media (max-width:620px){header.top{grid-template-columns:1fr}.column{flex-direction:row;width:100%;height:34px}.column svg,.column svg.th{height:34px;flex:1}}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:10px}
+
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+nav.rail a{display:inline-block;padding:6px 10px;border-radius:6px;text-decoration:none;color:var(--fg);font-size:14px}
+nav.rail a:hover,nav.rail a:focus-visible{background:var(--rust-soft);outline:none}
+nav.rail a.tr{background:var(--rust);color:var(--paper);font-weight:600}
+section{padding-block:44px 10px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+
+.note{background:var(--sea-soft);border-left:3px solid var(--sea);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;max-width:82ch}
+.warnbox{background:var(--warn-soft);border-left:3px solid var(--warn);padding:10px 14px;border-radius:0 6px 6px 0;margin:12px 0;max-width:82ch}
+.note p:last-child,.warnbox p:last-child{margin:0}
+.tw{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--mono);font-size:13.5px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.cols2 > *{min-width:0}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.box h3{margin-top:0}
+.answer{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;max-width:84ch}
+.answer ol{margin:0}
+.ex{font-style:italic}
+.eq{font-family:var(--mono);font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap;margin:8px 0 12px}
+
+/* стадии */
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;counter-reset:st}
+.stage{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0;counter-increment:st}
+.stage::before{content:counter(st);font-family:var(--display);font-size:26px;color:var(--rust);line-height:1;display:block}
+.stage b{display:block;margin:4px 0 2px}
+.stage span{font-size:14px;color:var(--muted)}
+
+/* дерево классификации */
+.tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:14px 0}
+.branch{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.branch h4{margin:0 0 6px;font-family:var(--display);font-size:19px}
+.branch .how{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.branch ul{margin:0;padding-left:18px;font-size:14.5px}
+
+/* определитель */
+.key{display:grid;gap:10px;margin-top:14px}
+.kq{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.kq .q{font-weight:600}
+.kq .q .n{font-family:var(--mono);color:var(--rust);margin-right:8px}
+.kq ul{margin:6px 0 0}
+.go{color:var(--sea);font-weight:600}
+.pill{display:inline-block;font-family:var(--mono);font-size:12px;padding:1px 8px;border-radius:999px;background:var(--sea-soft);color:var(--sea);margin:1px 2px 1px 0;cursor:pointer;border:0}
+.pill:hover{text-decoration:underline}
+
+/* литологические крапы */
+.sw{display:inline-block;width:26px;height:18px;border:1px solid var(--fg);border-radius:2px;vertical-align:middle;overflow:hidden;flex:none}
+.sw svg{width:100%;height:100%;display:block}
+
+/* фильтры и карточки */
+.filters{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin:14px 0}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.frow .lbl{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-right:4px}
+.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:4px 11px 4px 6px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip.plain{padding-left:11px}
+.chip[aria-pressed="true"] .sw{border-color:var(--bg)}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.chip:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+input[type=search],input[type=text]{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);width:100%;max-width:460px}
+.count{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media (max-width:420px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-width:0;scroll-margin-top:60px;overflow:hidden}
+.card.flash{outline:3px solid var(--rust)}
+.gal{display:flex;gap:2px;background:var(--line);aspect-ratio:16/10;max-width:100%}
+.gal img{flex:1;min-width:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in;background:var(--pat-bg)}
+.gal.one img{flex:1}
+.nophoto{aspect-ratio:16/6;display:grid;place-items:center;color:var(--muted);font-size:13px;font-family:var(--mono);background:var(--pat-bg);text-align:center;padding:8px}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.chead{display:flex;gap:10px;align-items:flex-start}
+.chead h3{margin:0;font-size:23px}
+.chead .gname{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--rust)}
+.syn{font-style:italic;color:var(--muted);font-size:14px}
+.kv{display:grid;grid-template-columns:100px minmax(0,1fr);gap:5px 10px;font-size:14.5px;margin:0}
+.kv dt{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:3px}
+.kv dd{margin:0;min-width:0}
+.how{background:var(--sea-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.how b{color:var(--sea)}
+.conf{background:var(--warn-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.conf b{color:var(--warn)}
+.hcl{font-size:14.5px}
+.hcl b{color:var(--rust)}
+details{font-size:14.5px}
+summary{cursor:pointer;color:var(--sea);font-weight:600}
+details .kv{margin-top:8px}
+
+
+/* план */
+.plan{display:grid;gap:14px;margin-top:14px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0;overflow:hidden}
+.day>summary{list-style:none;display:flex;gap:14px;align-items:baseline;padding:14px 16px;cursor:pointer;color:var(--fg);font-weight:400}
+.day>summary::-webkit-details-marker{display:none}
+.day>summary .dn{font-family:var(--display);font-size:28px;color:var(--rust);line-height:1;min-width:2.2ch}
+.day>summary .dt{font-family:var(--display);font-size:21px;font-weight:700}
+.day>summary .dm{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+.day .dbody{padding:0 16px 16px;display:grid;gap:12px}
+.blk{border-left:3px solid var(--sea);padding:2px 0 2px 12px}
+.blk.brk{border-left-color:var(--line);color:var(--muted);font-size:14px}
+.blk h4{margin:0 0 4px;font-family:var(--body)}
+.blk h4 .tm{font-family:var(--mono);font-size:12px;color:var(--muted);font-weight:400;margin-left:8px}
+.task{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:4px 0}
+.task input{margin-top:4px;width:17px;height:17px;accent-color:var(--sea);flex:none}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+.goal{background:var(--rust-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+.goal b{color:var(--rust)}
+.pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;max-width:460px;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--sea);width:0;transition:width .3s}
+/* сравнения */
+.cmp{display:grid;gap:18px}
+.cmp h3{margin-bottom:4px}
+
+/* слайды */
+.slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.slides figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.slides img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
+.slides figcaption{padding:8px 10px;font-size:13.5px}
+
+/* лайтбокс */
+.lb{position:fixed;inset:0;background:rgba(10,12,13,.88);z-index:50;display:grid;place-items:center;padding:20px;cursor:zoom-out}
+.lb img{max-width:100%;max-height:82vh;border-radius:6px}
+.lb p{color:#e8ecea;font-size:13px;margin:8px 0 0;text-align:center;max-width:90ch}
+
+/* тренажёр */
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:900px}
+.qbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.qstage{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:14px}
+@media (max-width:720px){.qstage{grid-template-columns:1fr}}
+.qimg{aspect-ratio:4/3;background:var(--pat-bg);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.qimg img{width:100%;height:100%;object-fit:contain}
+.qtext{font-size:15px}
+.qtext dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 10px;margin:0}
+.qtext dt{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;padding-top:3px}
+.qtext dd{margin:0}
+.qform{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.qform input{flex:1 1 220px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--fg);background:var(--fg);color:var(--bg);border-radius:8px;padding:9px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg)}
+.btn.good{background:var(--sea);border-color:var(--sea);color:var(--paper)}
+.btn.bad{background:var(--warn);border-color:var(--warn);color:var(--paper)}
+.qres{margin-top:14px}
+.qres .ok{color:var(--sea);font-weight:600}
+.qres .no{color:var(--warn);font-weight:600}
+.qcard{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.oral{font-family:var(--display);font-size:30px;margin:6px 0}
+.checklist{columns:2 240px;font-size:14.5px;margin:6px 0 0;padding-left:18px}
+
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 24px}
+.gl div{padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px;min-width:0}
+.gl b{color:var(--rust)}
+.credits{font-size:12.5px;color:var(--muted);columns:3 260px}
+.credits div{break-inside:avoid;margin-bottom:3px}
+@media (prefers-reduced-motion:no-preference){.card.flash{transition:outline .3s}}
+/* галерея карточки */
+.gal .gi{position:relative;flex:1;min-width:0;height:100%}
+.gal .gi img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block;background:var(--pat-bg)}
+.gal .own{position:absolute;left:6px;top:6px;font-family:var(--mono);font-size:10.5px;background:var(--sea);color:var(--paper);padding:1px 6px;border-radius:4px;pointer-events:none}
+.gal .more{position:absolute;right:6px;bottom:6px;font:600 13px var(--body);background:rgba(10,12,13,.72);color:#fff;border:0;border-radius:6px;padding:4px 9px;cursor:pointer}
+.lbnav{position:fixed;top:50%;transform:translateY(-50%);font-size:34px;line-height:1;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;width:48px;height:64px;cursor:pointer;z-index:51}
+#lbprev{left:10px}#lbnext{right:10px}
+/* диаграмма фаций и таблицы-классификации */
+.diag{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;max-width:760px}
+.diag svg{width:100%;height:auto;display:block}
+.diag text{font-family:var(--body);font-size:12px;fill:var(--fg)}
+.diag .ax{stroke:var(--fg);stroke-width:1.2;fill:none}
+.ctab td,.ctab th{text-align:center;vertical-align:middle}
+.ctab td:first-child,.ctab th:first-child{text-align:left}
+.ctab .pill{margin:2px}
+.mins{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin:12px 0}
+.mins .box h4{margin:0 0 4px;font-family:var(--display);font-size:19px}
+.mins .box p{font-size:14.5px;margin:0}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="p-uo" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" style="fill:var(--pat)"/><circle cx="4" cy="4" r="1.4" style="fill:var(--pat-bg)"/></pattern>
+  <pattern id="p-osn" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" style="fill:var(--pat-bg)"/><path d="M2 3H7M7 8H12M0 8H1" style="stroke:var(--pat);stroke-width:2"/></pattern>
+  <pattern id="p-sred" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" style="fill:var(--pat-bg)"/><path d="M3 3L7 7M7 3L3 7" style="stroke:var(--pat);stroke-width:1.1"/></pattern>
+  <pattern id="p-kisl" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" style="fill:var(--pat-bg)"/><path d="M5 2V8M2 5H8" style="stroke:var(--rust);stroke-width:1.3"/></pattern>
+  <pattern id="p-shch" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" style="fill:var(--pat-bg)"/><circle cx="6" cy="5" r="2.6" style="fill:none;stroke:var(--sea);stroke-width:1.3"/></pattern>
+  <pattern id="p-zhil" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" style="fill:var(--pat-bg)"/><path d="M4 0V10" style="stroke:var(--rust);stroke-width:2"/></pattern>
+  <pattern id="p-piro" width="12" height="10" patternUnits="userSpaceOnUse"><rect width="12" height="10" style="fill:var(--pat-bg)"/><path d="M2 3 L4 7 L6 3" style="fill:none;stroke:var(--pat);stroke-width:1"/></pattern>
+ </defs>
+</svg>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">Геология · 1 семестр · СПбГУ · «Планета Земля», лекция 4</div>
+    <h1>Магматические горные породы</h1>
+    <p class="lead" style="margin-top:12px">Сначала теория по слайдам лекции: что такое магматическая порода, интрузивные и эффузивные, структуры и текстуры, классификация по SiO₂, нормальный и щелочной ряды, пегматиты и пирокластика. Потом каждая порода коллекции с фото: как узнать, с чем спутать, как образуется и где встречается. В конце тренажёр: смотришь на фото и сам пишешь название.</p>
+    <div class="meta" id="meta"></div>
+  </div>
+  <div class="column" aria-label="Условные знаки групп пород" id="column"></div>
+</header>
+
+<nav class="rail" aria-label="Разделы">
+  <a href="#plan">План</a><a href="#otvet">Как отвечать</a><a href="#chto">Что это</a><a href="#str">Структуры и текстуры</a><a href="#zaleg">Залегание</a><a href="#klass">Классификация</a><a href="#min">Минералы в породе</a><a href="#key">Определитель</a><a href="#porody">Все породы</a><a href="#pary">Не перепутать</a><a href="#spb">Камень Петербурга</a><a href="#slides">Слайды</a><a href="#trenazher" class="tr">Тренажёр</a><a href="#slovar">Словарь</a>
+</nav>
+
+<section id="plan">
+  <div class="eyebrow">С нуля за 5 дней</div>
+  <h2>План подготовки</h2>
+  <p>Магматические породы учатся логикой, а не зубрёжкой: если понять две оси — <b>сколько SiO₂</b> (кислая → ультраосновная) и <b>где застыла</b> (глубина → поверхность), — каждая порода встаёт в свою клетку таблицы. Норма — 2–3 часа в день. Учи сразу с тренажёром и вслух.</p>
+  <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+  <div class="count" id="pcount" style="margin-top:6px"></div>
+  <div class="plan" id="planbox"></div>
+</section>
+
+<section id="otvet">
+  <div class="eyebrow">Сначала главное</div>
+  <h2>Как отвечать на экзамене</h2>
+  <p>Дают образец. Нужно назвать породу и рассказать о ней по плану. Отвечай всегда в одном порядке — так ничего не забудешь, и видно, что понимаешь логику.</p>
+  <div class="answer">
+    <div class="eyebrow">План ответа (10 пунктов)</div>
+    <ol>
+      <li><b>Название</b> и синонимы.</li>
+      <li><b>Класс</b>: магматическая → интрузивная (глубинная) / гипабиссальная (жильная) / эффузивная (излившаяся) / пирокластическая.</li>
+      <li><b>Химизм</b>: кислая / средняя / основная / ультраосновная (SiO₂), ряд — нормальный или щелочной; лейко- или меланократовая.</li>
+      <li><b>Минеральный состав</b>: главные светлые (кварц, КПШ, плагиоклаз, нефелин) и цветные (биотит, роговая обманка, пироксен, оливин).</li>
+      <li><b>Структура</b>: полнокристаллическая (крупно-, средне-, мелкозернистая), порфировая, афанитовая, стекловатая.</li>
+      <li><b>Текстура</b>: массивная, пористая, миндалекаменная, флюидальная, трахитоидная.</li>
+      <li><b>Как узнал</b>: что видно, твёрдость (нож, стекло), вес, кислота, магнит.</li>
+      <li><b>С чем можно спутать</b> и чем отличается.</li>
+      <li><b>Образование и залегание</b>: какая магма, на какой глубине и как быстро остывала; формы — батолит, шток, дайка, силл, поток, покров, купол.</li>
+      <li><b>Аналог, разновидности, применение, месторождения</b> (лучше с примером из Карелии, Кольского или Петербурга).</li>
+    </ol>
+  </div>
+  <h3>Пример ответа</h3>
+  <p class="answer ex">«Это гранит. Магматическая интрузивная порода, кислая (SiO₂ больше 65 %), нормального ряда, лейкократовая. Состоит из кварца — серые стекловатые зёрна без спайности, 25–35 %; розового калиевого полевого шпата с блестящими плоскостями спайности — около 40 %; белого плагиоклаза и чёрного биотита. Структура полнокристаллическая, среднезернистая, равномернозернистая; текстура массивная. Узнаю по трём сортам зёрен и по кварцу. Можно спутать с сиенитом, но в сиените нет кварца, и с гнейсом, но у гнейса полосчатость. Образуется при медленном остывании кислой магмы на глубине нескольких километров; залегает в батолитах и штоках. Эффузивный аналог — риолит (липарит). Применяется как облицовочный камень, например выборгский гранит рапакиви — колонны Исаакиевского собора».</p>
+  <div class="warnbox"><p><b>Главная логика.</b> Размер зёрен говорит о <b>скорости остывания</b> (глубина): крупные — медленно, глубоко; не видны — быстро, на поверхности; стекло — мгновенно. Цвет и минералы говорят о <b>составе магмы</b> (SiO₂): светлая с кварцем — кислая; пёстрая без кварца — средняя; тёмная с пироксеном — основная; зелёная из оливина — ультраосновная.</p></div>
+  <h3>Пробы на образце</h3>
+  <div class="cols2">
+    <div class="box"><ul>
+      <li><b>Стекло (5,5)</b>: кварц, полевые шпаты, пироксен, оливин его царапают; слюда, серпентин, кальцит — нет.</li>
+      <li><b>Нож</b>: царапает слюду, кальцит, серпентин, нефелин (с трудом).</li>
+      <li><b>Лупа</b>: видна ли спайность (полевой шпат — блестящие плоскости; кварц — нет спайности, жирный блеск).</li>
+      <li><b>Вес в руке</b>: ультраосновные и основные тяжёлые (3,0–3,3), кислые легче (2,6–2,7), пемза плавает.</li>
+    </ul></div>
+    <div class="box"><ul>
+      <li><b>HCl</b>: магматические почти не вскипают. Вскипает — карбонатит, миндалины кальцита, вторичный кальцит в изменённых породах.</li>
+      <li><b>Магнит</b>: притягивает породы с магнетитом (некоторые базальты, дуниты, пироксениты).</li>
+      <li><b>Цвет полевого шпата</b>: розовый, красный — обычно калиевый (ортоклаз, микроклин); белый, серый — плагиоклаз.</li>
+      <li><b>Цветной индекс</b>: доля тёмных минералов в %. Лейкократовые &lt; 30, мезократовые 30–60, меланократовые &gt; 60.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="chto">
+  <div class="eyebrow">Теория · слайды лекции 4</div>
+  <h2>Что такое магматические породы</h2>
+  <div class="note"><p><b>Магматические (изверженные) горные породы</b> — породы, связанные с застыванием в различных условиях силикатного расплава — магмы и лавы. Образуются в земной коре и на её поверхности (слайд лекции 4).</p></div>
+  <p><b>Магма</b> — расплав внутри Земли (с растворёнными газами: H₂O, CO₂, F, Cl). <b>Лава</b> — магма, излившаяся на поверхность и потерявшая газы. Температура расплавов 700–1200 °C (кислые холоднее и вязче, основные горячее и жиже).</p>
+  <div class="cols2">
+    <div class="box"><h3>Интрузивные (глубинные, абиссальные)</h3>
+      <p>Застыли под поверхностью, медленно (тысячи–миллионы лет).</p>
+      <ul><li><b>Полнокристаллическая структура</b> — видны зёрна кристаллов.</li><li>Порфировидная структура (крупные кристаллы в зернистой массе).</li><li><b>Массивная текстура</b> — нет ориентировки минеральных зёрен.</li></ul>
+      <p>Примеры: <span data-pills="granit diorit gabbro peridotit sienit"></span></p></div>
+    <div class="box"><h3>Эффузивные (излившиеся, вулканические)</h3>
+      <p>Застыли на поверхности, быстро (часы–годы).</p>
+      <ul><li><b>Аморфные массы, афанитовая структура</b> — зёрен не видно.</li><li><b>Порфировая структура</b> — вкрапленники в тонкой основной массе.</li><li><b>Пористая текстура</b> (газовые пузыри).</li><li><b>Ориентированная (флюидальная) текстура</b> — следы течения лавы.</li></ul>
+      <p>Примеры: <span data-pills="riolit andezit bazalt obsidian pemza"></span></p></div>
+  </div>
+  <p><b>Гипабиссальные</b> (полуглубинные, субвулканические) застыли на небольшой глубине в дайках и силлах — структуры промежуточные: мелкозернистые, порфировые, офитовые (<span data-pills="diabaz gabbro_diabaz granit_porfir"></span>). <b>Жильные</b> — пегматиты, аплиты, лампрофиры — заполняют трещины в остывающих массивах.</p>
+  <h3>Палеотипные и кайнотипные</h3>
+  <p>В русской петрографии у древних (палеозойских и старше), изменённых эффузивов свои названия: базальт → <b>диабаз</b>, андезит → <b>порфирит</b>, риолит → <b>кварцевый порфир</b> (фельзит), трахит → <b>ортофир</b>. Молодые свежие породы называют <b>кайнотипными</b>: базальт, андезит, риолит, трахит.</p>
+  <h3>Ряд Боуэна: почему минералы встречаются компаниями</h3>
+  <p>При остывании магмы минералы кристаллизуются по очереди. Сначала — высокотемпературные (оливин, основной плагиоклаз), потом всё более низкотемпературные. Поэтому оливин встречается с основным плагиоклазом и пироксеном (габбро), а кварц — с калиевым полевым шпатом и мусковитом (гранит). Оливин и кварц вместе не встречаются.</p>
+  <div class="tw"><table>
+    <tr><th>T</th><th>Цветные (прерывистый ряд)</th><th>Плагиоклазы (непрерывный ряд)</th><th>Порода</th></tr>
+    <tr><td class="num">~1200 °C</td><td>Оливин</td><td>Анортит (основной)</td><td>Ультраосновные, основные</td></tr>
+    <tr><td></td><td>Пироксен</td><td>Лабрадор, битовнит</td><td>Основные (габбро, базальт)</td></tr>
+    <tr><td></td><td>Роговая обманка</td><td>Андезин</td><td>Средние (диорит, андезит)</td></tr>
+    <tr><td></td><td>Биотит</td><td>Олигоклаз, альбит (кислый)</td><td>Кислые</td></tr>
+    <tr><td class="num">~700 °C</td><td colspan="2">Калиевый полевой шпат → мусковит → кварц</td><td>Граниты, пегматиты</td></tr>
+  </table></div>
+</section>
+
+<section id="str">
+  <div class="eyebrow">Теория</div>
+  <h2>Структуры и текстуры</h2>
+  <p><b>Структура</b> — особенности строения породы, зависящие от степени кристалличности, размера и формы зёрен. <b>Текстура</b> — сложение породы, т. е. расположение в пространстве слагающих её частиц (кристаллических зёрен, обломков) — слайд лекции 4.</p>
+  <div class="cols2">
+    <div class="box"><h3>Структуры (по слайду)</h3>
+      <ul>
+        <li><b>Полнокристаллическая</b> — всё раскристаллизовано:
+          <ol><li>крупнокристаллическая — зерно &gt; 5 мм;</li><li>среднезернистая — 2–5 мм;</li><li>мелкозернистая — &lt; 2 мм;</li><li>скрытокристаллическая (<b>афанитовая</b>) — зёрна не видны глазом.</li></ol></li>
+        <li><b>Равномернозернистая</b> и <b>неравномернозернистая</b>.</li>
+        <li><b>Порфировая</b> — крупные вкрапленники в скрытокристаллической или стекловатой основной массе (эффузивы).</li>
+        <li><b>Порфировидная</b> — крупные кристаллы в зернистой основной массе (интрузивы).</li>
+        <li><b>Стекловатая (аморфная)</b> — вулканическое стекло (обсидиан, пемза).</li>
+        <li>Особые: <b>офитовая</b> (диабазовая — лейсты плагиоклаза в пироксене), <b>графическая</b> (письменный гранит), <b>трахитовая</b>, <b>пегматитовая</b> (гигантозернистая), <b>спинифекс</b> (коматиит), <b>рапакиви</b>.</li>
+      </ul></div>
+    <div class="box"><h3>Текстуры (по слайду)</h3>
+      <ul>
+        <li><b>Плотная</b>.</li>
+        <li><b>Однородная (массивная)</b> — минералы распределены равномерно, без ориентировки. Типична для интрузивных.</li>
+        <li><b>Ориентированная</b> — слоистая, сланцеватая, трахитоидная (параллельные таблички полевого шпата), полосчатая, <b>флюидальная</b> (полосы течения лавы).</li>
+        <li><b>Пористая</b> — газовые пустоты (пемза, шлак, пористый базальт).</li>
+        <li><b>Миндалекаменная</b> — пустоты заполнены вторичными минералами.</li>
+        <li><b>Такситовая</b>, <b>шлировая</b> — пятнистые участки разного состава.</li>
+      </ul></div>
+  </div>
+  <div class="note"><p><b>Порфировая vs порфировидная.</b> Обе — «крупные кристаллы в более мелкой массе». Если основная масса не раскристаллизована (зёрен не видно, стекло) — порфировая, это эффузив. Если основная масса тоже зернистая, видна глазом — порфировидная, это интрузив.</p></div>
+</section>
+
+<section id="zaleg">
+  <div class="eyebrow">Теория · слайд «Лавы и пирокластика»</div>
+  <h2>Формы залегания</h2>
+  <div class="cols2">
+    <div class="box"><h3>Интрузивные тела</h3><ul>
+      <li><b>Батолит</b> — огромный массив (&gt; 100 км²), без видимого дна; граниты, гранодиориты.</li>
+      <li><b>Шток</b> — массив до 100 км², столбообразный.</li>
+      <li><b>Лакколит</b> — грибовидное тело: магма приподняла слои кровли.</li>
+      <li><b>Лополит</b> — чашеобразное, прогнутое вниз тело (основные расслоенные интрузии).</li>
+      <li><b>Дайка</b> — плитообразное тело, секущее слои (заполненная трещина).</li>
+      <li><b>Силл</b> — пластовая интрузия, параллельная слоям.</li>
+      <li><b>Жила</b> — небольшое тело неправильной формы (пегматиты, аплиты).</li>
+      <li><b>Трубка взрыва (диатрема)</b> — кимберлиты.</li>
+      <li><b>Ксенолиты</b> — обломки вмещающих пород, захваченные магмой.</li>
+    </ul></div>
+    <div class="box"><h3>Эффузивные тела</h3><ul>
+      <li><b>Поток</b> — лава, стёкшая по склону (вытянут).</li>
+      <li><b>Покров</b> — обширное плоское тело (траппы, плато-базальты).</li>
+      <li><b>Купол (экструзия)</b> — вязкая кислая лава выдавлена и застыла над жерлом.</li>
+      <li><b>Некк</b> — застывшее жерло вулкана.</li>
+      <li><b>Подушечные лавы</b> — базальт, излившийся под водой.</li>
+      <li><b>Тефра</b> — рыхлые выбросы: пепел, лапилли, бомбы.</li>
+    </ul><p>По слайду классификации: эффузивные — покровы, потоки, купола, некки; интрузивные — батолиты, штоки, лакколиты, лополиты, дайки, силлы.</p></div>
+  </div>
+</section>
+
+<section id="klass">
+  <div class="eyebrow">Теория · главная таблица лекции</div>
+  <h2>Классификация магматических пород</h2>
+  <p>В основе классификации — <b>химический состав</b>, прежде всего содержание SiO₂ (слайд лекции 4).</p>
+  <div class="tw"><table>
+    <tr><th>Группа</th><th>SiO₂</th><th>Окраска</th><th>Другое название</th></tr>
+    <tr><td><b>Кислые</b></td><td class="num">&gt; 65 %</td><td>лейкократовые (светлые)</td><td>фельзические; во всех кислых есть кварц</td></tr>
+    <tr><td><b>Средние</b></td><td class="num">52–65 %</td><td>мезократовые</td><td>светлых больше, чем тёмных</td></tr>
+    <tr><td><b>Основные</b></td><td class="num">45–52 %</td><td>мезо-меланократовые</td><td>базиты, мафиты</td></tr>
+    <tr><td><b>Ультраосновные</b></td><td class="num">&lt; 45 %</td><td>меланократовые (тёмные)</td><td>гипербазиты, ультрамафиты</td></tr>
+  </table></div>
+  <h3>Нормальный (известково-щелочной) ряд — таблица со слайда</h3>
+  <div class="tw"><table class="ctab">
+    <tr><th>Условия</th><th>Кислые &gt; 65 %</th><th>Кислые (умеренно)</th><th>Средние 52–65 %</th><th>Основные 45–52 %</th><th>Ультраосновные &lt; 45 %</th></tr>
+    <tr><td><b>Эффузивные</b><br><span class="count">покровы, потоки, купола, некки; плотная, пористая, флюидальная; стекловатая, афанитовая, порфировая</span></td><td><span data-pills="riolit"></span></td><td><span data-pills="dacit"></span></td><td><span data-pills="andezit"></span></td><td><span data-pills="bazalt diabaz"></span></td><td><span data-pills="pikrit komatiit"></span></td></tr>
+    <tr><td><b>Интрузивные</b><br><span class="count">батолиты, штоки, лакколиты, лополиты, дайки, силлы; массивная; полнокристаллическая, порфировидная</span></td><td><span data-pills="granit"></span></td><td><span data-pills="granodiorit"></span></td><td><span data-pills="diorit"></span></td><td><span data-pills="gabbro"></span></td><td><span data-pills="dunit peridotit piroksenit"></span></td></tr>
+    <tr><td><b>Светлые минералы</b></td><td>кварц, калиевый полевой шпат, кислый плагиоклаз</td><td>кварц, кислый плагиоклаз, КПШ</td><td>средние плагиоклазы</td><td>основные плагиоклазы</td><td>отсутствуют</td></tr>
+    <tr><td><b>Цветные</b></td><td colspan="2">биотит, роговая обманка, пироксены</td><td>роговая обманка, биотит, пироксены</td><td>пироксены, роговая обманка, оливин</td><td>пироксены, оливин</td></tr>
+  </table></div>
+  <h3>Щелочной ряд (слайды лекции 4)</h3>
+  <div class="tw"><table class="ctab">
+    <tr><th>Условия</th><th>Средние щелочные</th><th>Щелочные с нефелином</th><th>Карбонатиты</th></tr>
+    <tr><td><b>Эффузивные</b></td><td><span data-pills="trahit ortofir"></span></td><td><span data-pills="fonolit"></span></td><td rowspan="2"><span data-pills="karbonatit"></span><br><span class="count">&gt; 50 % карбонатов (Олдоиньо-Ленгаи)</span></td></tr>
+    <tr><td><b>Интрузивные</b></td><td><span data-pills="sienit monzonit"></span></td><td><span data-pills="nef_sienit iyolit"></span></td></tr>
+    <tr><td><b>Минералы</b></td><td>КПШ &gt; 30 %, Pl, Hbl, Bt ± Px; кварца нет или мало</td><td>КПШ + нефелин; Bt, Amf, Px. <b>Кварц не встречается в ассоциации с нефелином!</b></td><td>кальцит, доломит + апатит, магнетит, пирохлор</td></tr>
+  </table></div>
+  <div class="note"><p><b>TAS-диаграмма</b> (слайды): по горизонтали SiO₂, по вертикали Na₂O + K₂O. Внизу — нормальный ряд (базальт → андезит → дацит → риолит), выше — умеренно-щелочные (трахибазальт, трахиандезит), ещё выше — щелочные (фонолиты, трахиты), слева вверху — фоидовые породы.</p></div>
+  <h3>Как запомнить пары «глубинная — излившаяся»</h3>
+  <div class="tw"><table>
+    <tr><th>Глубинная</th><th>Излившаяся (кайнотипная)</th><th>Палеотипная</th></tr>
+    <tr><td><span data-pills="granit"></span></td><td><span data-pills="riolit"></span></td><td><span data-pills="kv_porfir felzit"></span></td></tr>
+    <tr><td><span data-pills="granodiorit"></span></td><td><span data-pills="dacit"></span></td><td>кварцевый порфирит</td></tr>
+    <tr><td><span data-pills="diorit"></span></td><td><span data-pills="andezit"></span></td><td><span data-pills="porfirit"></span></td></tr>
+    <tr><td><span data-pills="gabbro"></span></td><td><span data-pills="bazalt"></span></td><td><span data-pills="diabaz"></span></td></tr>
+    <tr><td><span data-pills="sienit"></span></td><td><span data-pills="trahit"></span></td><td><span data-pills="ortofir"></span></td></tr>
+    <tr><td><span data-pills="nef_sienit"></span></td><td><span data-pills="fonolit"></span></td><td>—</td></tr>
+    <tr><td><span data-pills="peridotit dunit"></span></td><td><span data-pills="pikrit komatiit"></span></td><td>—</td></tr>
+  </table></div>
+</section>
+
+<section id="min">
+  <div class="eyebrow">Без этого не определить</div>
+  <h2>Как узнать минералы внутри породы</h2>
+  <p>Определить породу = узнать 2–4 главных минерала и прикинуть их количество. Подробно минералы — на сайте по минералам; здесь — как они выглядят в куске породы.</p>
+  <div class="mins">
+    <div class="box"><h4>Кварц</h4><p>Серый, дымчатый, прозрачный, «как кусочки льда»; жирный блеск, <b>нет спайности</b> (раковистый излом), твёрдость 7. Есть — порода кислая.</p></div>
+    <div class="box"><h4>Калиевый полевой шпат</h4><p>Розовый, красный, кремовый; <b>блестящие плоские площадки спайности</b>, таблитчатые кристаллы. Ортоклаз, микроклин; санидин в эффузивах — прозрачный.</p></div>
+    <div class="box"><h4>Плагиоклаз</h4><p>Белый, серый, зеленоватый (основной — тёмно-серый, с синей иризацией); на спайности в лупу видна тонкая параллельная <b>двойниковая штриховка</b>.</p></div>
+    <div class="box"><h4>Нефелин</h4><p>Серый, зеленоватый, розоватый, с <b>жирным блеском</b>, спайности почти нет; мягче полевого шпата. Никогда не встречается с кварцем.</p></div>
+    <div class="box"><h4>Биотит</h4><p>Чёрные, бурые <b>блестящие чешуйки</b>, отщепляются ножом. Мусковит — такие же, но бесцветные, серебристые.</p></div>
+    <div class="box"><h4>Роговая обманка</h4><p>Чёрная, зеленовато-чёрная, <b>удлинённые призмы и иголки</b>, блестящая спайность под углом 124°.</p></div>
+    <div class="box"><h4>Пироксен (авгит)</h4><p>Чёрный, тёмно-зелёный, <b>короткие толстые призмы</b>, спайность почти под прямым углом (87°).</p></div>
+    <div class="box"><h4>Оливин</h4><p>Бутылочно-зелёный, жёлто-зелёный, стекловатые зёрна <b>без спайности</b>, твёрдость 6,5–7; изменяется в серпентин.</p></div>
+  </div>
+  <p class="count">Сайт по минералам — отдельный (минералы из kamni.pdf).</p>
+</section>
+
+<section id="key">
+  <div class="eyebrow">Пошагово</div>
+  <h2>Определитель: порода за 6 вопросов</h2>
+  <div class="key" id="keybox"></div>
+</section>
+
+<section id="porody">
+  <div class="eyebrow">Карточки</div>
+  <h2>Все породы</h2>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Поиск: название, минерал, признак (например, «нефелин», «пористая», «Карелия»)" aria-label="Поиск по породам">
+    <div class="frow" id="fgroup"><span class="lbl">Химизм</span></div>
+    <div class="frow" id="ffac"><span class="lbl">Глубинность</span></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="grid" id="cards"></div>
+</section>
+
+<section id="pary">
+  <div class="eyebrow">Ловушки</div>
+  <h2>Не перепутать</h2>
+  <div class="cmp" id="cmp"></div>
+</section>
+
+<section id="spb">
+  <div class="eyebrow">Для души и для экзаменатора</div>
+  <h2>Камень Петербурга</h2>
+  <p>Петербург — музей магматических пород под открытым небом. Пример из города показывает, что ты знаешь породу не только по книжке.</p>
+  <div class="tw"><table>
+    <tr><th>Порода</th><th>Откуда</th><th>Где в городе</th></tr>
+    <tr><td><span data-pills="granit_rapakivi"></span></td><td>Выборгский массив (Питерлакс, Монрепо)</td><td>Александрийская колонна, колонны Исаакиевского собора, гранитные набережные Невы, Гром-камень — постамент Медного всадника</td></tr>
+    <tr><td>Сердобольский гранит (серый, мелкозернистый) — <span data-pills="granit"></span></td><td>Северное Приладожье (Сортавала)</td><td>Атланты Нового Эрмитажа, цоколи многих зданий</td></tr>
+    <tr><td><span data-pills="gabbro_diabaz"></span></td><td>Прионежье (Ропручей, Шокша)</td><td>Брусчатка, бортовой камень, цоколи</td></tr>
+    <tr><td><span data-pills="labradorit"></span></td><td>Украина (Головино)</td><td>Облицовка цоколей и станций метро</td></tr>
+    <tr><td>Шокшинский малиновый кварцит (метаморфическая)</td><td>Шокша, Онежское озеро</td><td>Пьедестал памятника Николаю I; саркофаг Наполеона в Париже</td></tr>
+  </table></div>
+</section>
+
+<section id="slides">
+  <div class="eyebrow">Первоисточник</div>
+  <h2>Слайды лекции 4 (магматические породы)</h2>
+  <div class="slides" id="slgrid"></div>
+</section>
+
+<section id="trenazher">
+  <div class="eyebrow">Главное</div>
+  <h2>Тренажёр</h2>
+  <p>Пиши название сам, без вариантов. Ошибки тренажёр подкидывает чаще. Синонимы засчитываются (липарит = риолит, долерит = диабаз). Счёт хранится в этом браузере.</p>
+  <div class="quiz">
+    <div class="qbar">
+      <div class="frow" id="qmode"><button class="chip plain" data-m="photo" aria-pressed="true">По фото</button><button class="chip plain" data-m="desc" aria-pressed="false">По признакам</button><button class="chip plain" data-m="oral" aria-pressed="false">Расскажи всё</button></div>
+      <span class="count" id="qscore"></span>
+    </div>
+    <div class="frow" id="qgroup" style="margin-top:10px"><span class="lbl">Группы</span></div>
+    <div id="qbody"></div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="qskip">Пропустить</button><button class="btn ghost" id="qreset">Сбросить счёт</button></div>
+  </div>
+</section>
+
+<section id="slovar">
+  <div class="eyebrow">Термины</div>
+  <h2>Словарь</h2>
+  <div class="gl" id="gl"></div>
+  <h3 style="margin-top:28px">Авторы фотографий</h3>
+  <p class="count">Фото с Wikimedia Commons, лицензии указаны.</p>
+  <div class="credits" id="credits"></div>
+</section>
+</div>
+
+<div class="lb" id="lb" hidden><button class="lbnav" id="lbprev" aria-label="Предыдущее фото">‹</button><div style="text-align:center"><img id="lbimg" alt=""><p id="lbcap"></p></div><button class="lbnav" id="lbnext" aria-label="Следующее фото">›</button></div>
+
+<script>
+const SITE="magm";
+// Магматические породы. g — группа по химизму, f — глубинность: i интрузивная (глубинная), h гипабиссальная/жильная, e эффузивная (излившаяся), p пирокластическая
+const GROUPS = {
+  uo:{n:"Ультраосновные (SiO₂ < 45 %)", s:"уо"},
+  osn:{n:"Основные (45–52 %)", s:"осн"},
+  sred:{n:"Средние (52–65 %)", s:"ср"},
+  kisl:{n:"Кислые (> 65 %)", s:"к"},
+  shch:{n:"Щелочные (с нефелином)", s:"щ"},
+  zhil:{n:"Жильные", s:"ж"},
+  piro:{n:"Пирокластические", s:"п"}
+};
+const FACIES = {i:"Глубинная (интрузивная)", h:"Гипабиссальная / жильная", e:"Излившаяся (эффузивная)", p:"Пирокластическая"};
+const LABELS = {x:"Химизм", test:"Пробы"};
+
+const R = [
+/* ===================== УЛЬТРАОСНОВНЫЕ ===================== */
+{id:"dunit", n:"Дунит", syn:"дунит, оливинит", g:"uo", f:"i",
+ cls:"Магматическая → интрузивная (глубинная) → ультраосновная (гипербазит, ультрамафит), нормальный ряд.",
+ x:"SiO₂ < 45 %, очень много MgO и FeO. Меланократовая порода (цветной индекс 90–100).",
+ comp:"Оливин 85–100 % (по слайду лекции 4), продукты его изменения — серпентин и магнетит; в виде вкрапленности хромит (чёрные блестящие зёрнышки).",
+ str:"Полнокристаллическая, равномернозернистая, средне-мелкозернистая (сахаровидная).", tex:"Массивная.",
+ col:"Свежий — бутылочно-зелёный, жёлто-зелёный; изменённый — тёмно-зелёный до чёрного (серпентин и магнетит).",
+ test:"Тяжёлый (плотность ≈ 3,3). Оливин царапает стекло (твёрдость 6,5–7). Притягивает магнит, если много магнетита. HCl — нет.",
+ diag:"Почти вся порода — зелёные стекловатые зёрна оливина, нет ни полевых шпатов, ни кварца. Однородная, тяжёлая, на выветрелой поверхности ржаво-бурая корка. Чёрные точки хромита.",
+ conf:"Перидотит (кроме оливина видны пироксены с плоскостями спайности), серпентинит (мягче — царапается ножом, жирный блеск, пятнистый «змеиный» рисунок), пироксенит (тёмный, видна спайность пироксена).",
+ gen:"Кристаллизация ультраосновной магмы в мантии или нижней части коры, либо накопление оливина на дне магматической камеры (кумулат). Часть дунитов — мантийный реститовый материал в офиолитах.",
+ occ:"Небольшие массивы, ядра зональных интрузий (дунитовое ядро — пироксенитовая кайма), полосы в офиолитовых комплексах.",
+ vars:"Хромитовый дунит, серпентинизированный дунит.",
+ use:"Огнеупоры (форстеритовые), флюс в металлургии; с дунитами связаны месторождения хромита и платины.",
+ loc:"Урал: Кытлымский и Нижнетагильский массивы (Платиноносный пояс), гора Дун в Новой Зеландии (откуда название).",
+ extra:"Название — от горы Дун (Dun Mountain) в Новой Зеландии. Самая богатая оливином порода, по составу близка к верхней мантии. Уральская платина добывалась из россыпей при размыве дунитов."},
+
+{id:"peridotit", n:"Перидотит", syn:"перидотит, гарцбургит, лерцолит, верлит", g:"uo", f:"i",
+ cls:"Магматическая → интрузивная → ультраосновная, нормальный ряд. Самые распространённые ультраосновные породы (слайд лекции 4).",
+ x:"SiO₂ < 45 %. Меланократовая.",
+ comp:"Оливин 50–70 % + пироксены (ромбический и/или моноклинный) — по слайду: 50–70 % Ol + Px. Акцессорные — хромит, магнетит, шпинель, гранат.",
+ str:"Полнокристаллическая, средне-крупнозернистая, иногда пойкилитовая (крупные кристаллы пироксена с включениями оливина).", tex:"Массивная.",
+ col:"Тёмно-зелёный, зеленовато-чёрный, на выветрелой поверхности бурый.",
+ test:"Тяжёлый (≈ 3,2–3,3). HCl — нет. Зёрна пироксена блестят на плоскостях спайности.",
+ diag:"Тёмно-зелёная тяжёлая порода без светлых минералов. Видны два сорта зёрен: зеленовато-жёлтые стекловатые (оливин) и тёмные, поблёскивающие на спайности (пироксен).",
+ conf:"Дунит (почти один оливин), пироксенит (в основном пироксен), габбро (есть светлый плагиоклаз), серпентинит (мягкий, жирный, «змеиный» рисунок).",
+ gen:"Главная порода верхней мантии. На поверхность выведена тектоникой (офиолиты, мантийные ксенолиты в базальтах и кимберлитах) или кристаллизуется из ультраосновной магмы.",
+ occ:"Массивы в офиолитовых поясах, расслоенные интрузии, ксенолиты (включения) в базальтах и кимберлитах.",
+ vars:"Гарцбургит (оливин + ромбический пироксен), лерцолит (оливин + оба пироксена), верлит (оливин + моноклинный пироксен); гранатовый перидотит.",
+ use:"Источник хрома, никеля, платины (через коры выветривания и сопутствующие руды); дробят на щебень.",
+ loc:"Урал (Войкаро-Сыньинский, Кемпирсай), Кольский полуостров, Норильск, Оман (офиолиты).",
+ extra:"Название — от «перидот» (ювелирный оливин). Мантия на ~60 % сложена перидотитом. При серпентинизации перидотит превращается в серпентинит — это уже метаморфическая порода."},
+
+{id:"piroksenit", n:"Пироксенит", syn:"пироксенит, клинопироксенит, вебстерит, бронзитит", g:"uo", f:"i",
+ cls:"Магматическая → интрузивная → ультраосновная, нормальный ряд.",
+ x:"SiO₂ 45–50 % (по составу на границе с основными), но по отсутствию плагиоклаза относится к ультраосновным.",
+ comp:"Пироксены 80–90 % (+ оливин) — по слайду: 80–90 % Px + Ol. Примеси — роговая обманка, магнетит, ильменит.",
+ str:"Полнокристаллическая, средне-крупнозернистая.", tex:"Массивная.",
+ col:"Чёрный, тёмно-зелёный, буровато-зелёный (бронзит даёт бронзовый отлив).",
+ test:"Тяжёлый. HCl — нет. Блестящие плоскости спайности пироксена под углом почти 90°.",
+ diag:"Почти вся порода — тёмные короткостолбчатые зёрна с блестящими площадками спайности (пироксен). Светлых минералов нет. Зёрна видны глазом.",
+ conf:"Горнблендит (спайность амфибола под 124°, зёрна удлинённые, игольчатые), перидотит (есть зелёный оливин), габбро (есть светлый плагиоклаз).",
+ gen:"Кристаллизация пироксена из ультраосновной или основной магмы, накопление кристаллов на дне камеры (кумулаты); краевые зоны дунит-пироксенитовых массивов.",
+ occ:"Оторочки дунитовых тел, слои в расслоенных интрузиях, жилы и дайки в перидотитах.",
+ vars:"Клинопироксенит (диопсидит), ортопироксенит (бронзитит), вебстерит (оба пироксена), оливиновый пироксенит.",
+ use:"С пироксенитами связаны руды титаномагнетита (Качканар — Урал), платины, хрома.",
+ loc:"Урал (Качканарский массив), Кольский полуостров, Бушвельдский комплекс (ЮАР).",
+ extra:"Качканарские пироксениты содержат столько титаномагнетита, что их добывают целиком как руду железа и ванадия."},
+
+{id:"gornblendit", n:"Горнблендит", syn:"горнблендит, амфиболовая порода", g:"uo", f:"i",
+ cls:"Магматическая → интрузивная → ультраосновная (ультрамафит), нормальный ряд.",
+ x:"SiO₂ около 40–48 %. Меланократовая.",
+ comp:"Роговая обманка более 90 %, примесь пироксена, магнетита, биотита.",
+ str:"Полнокристаллическая, средне-крупнозернистая, иногда гигантозернистая.", tex:"Массивная.",
+ col:"Чёрный, зеленовато-чёрный.",
+ test:"Тяжёлый. HCl — нет. Спайность роговой обманки блестит, угол 124°.",
+ diag:"Чёрная порода из удлинённых призматических, иногда игольчатых зёрен роговой обманки с сильным стеклянным блеском на спайности. Светлых минералов почти нет.",
+ conf:"Пироксенит (зёрна короткие, спайность почти под прямым углом), амфиболит (метаморфическая, обычно есть плагиоклаз и ориентировка зёрен), габбро (есть плагиоклаз).",
+ gen:"Кристаллизация водонасыщенной ультраосновной-основной магмы (амфибол устойчив только при наличии воды) или замещение пироксенитов амфиболом.",
+ occ:"Небольшие тела, краевые зоны и жилы в габбро-пироксенитовых массивах.",
+ vars:"Пироксеновый, биотитовый, магнетитовый горнблендит.",
+ use:"Как облицовочный камень (чёрный), иногда содержит титаномагнетит.",
+ loc:"Урал (Платиноносный пояс), Кольский полуостров.",
+ extra:"Название — от немецкого Hornblende (роговая обманка). Удобен как пример: «если в чёрной породе видны длинные блестящие иголки — думай об амфиболе»."},
+
+{id:"kimberlit", n:"Кимберлит", syn:"кимберлит, синяя земля, жёлтая земля", g:"uo", f:"h",
+ cls:"Магматическая → гипабиссальная (трубки взрыва) → ультраосновная порода повышенной щёлочности (калиевая).",
+ x:"SiO₂ 25–35 %, много MgO, CO₂, H₂O, K₂O.",
+ comp:"Серпентинизированный оливин (вкрапленники) в основной массе из серпентина, карбоната, флогопита; ксенокристы пиропа (красный гранат), хромдиопсида (изумрудно-зелёный), пикроильменита; обломки пород (ксенолиты). Иногда — алмаз.",
+ str:"Порфировая (кимберлитовая брекчия): вкрапленники и обломки в тонкой основной массе.", tex:"Брекчиевая, массивная.",
+ col:"Тёмно-зелёный, синевато-серый («синяя земля»); выветрелый — жёлтый («жёлтая земля»).",
+ test:"Относительно мягкая основная масса (серпентин, карбонат) — царапается ножом; порошок может слабо вскипать в HCl (карбонат).",
+ diag:"Зеленовато-серая брекчиевидная порода с округлыми зёрнами серпентинизированного оливина, красными точками пиропа и ярко-зелёными зёрнами хромдиопсида, с обломками других пород.",
+ conf:"Серпентинит (нет пиропа и хромдиопсида, нет брекчиевого строения), вулканическая брекчия (обломки в туфовом цементе, нет пиропа).",
+ gen:"Очень глубинная (150–250 км, ниже границы устойчивости алмаза) магма, насыщенная газами (CO₂, H₂O), быстро прорывается вверх и взрывом пробивает трубку, захватывая по пути обломки мантии и алмазы.",
+ occ:"Трубки взрыва (диатремы) — морковкообразные тела диаметром сотни метров, а также дайки и силлы.",
+ vars:"Кимберлитовая брекчия, туфобрекчия, массивный кимберлит.",
+ use:"Коренной источник алмазов.",
+ loc:"Якутия (трубки «Мир», «Удачная», «Интернациональная»), Архангельская область (месторождения им. Ломоносова и Гриба), Кимберли (ЮАР).",
+ extra:"Название — от г. Кимберли в ЮАР. Индикаторные минералы — пироп и хромдиопсид: по ним геологи ищут трубки (метод шлиховой съёмки). Первую якутскую трубку «Зарница» нашла Лариса Попугаева в 1954 г. по пиропам."},
+
+{id:"pikrit", n:"Пикрит", syn:"пикрит, пикритовый базальт, пикробазальт", g:"uo", f:"e",
+ cls:"Магматическая → эффузивная или субвулканическая → ультраосновная (пикробазальтовая), нормальный ряд.",
+ x:"SiO₂ 40–45 %, MgO > 18 %.",
+ comp:"Много вкрапленников оливина (> 25 %) и пироксена в основной массе из пироксена, плагиоклаза, стекла.",
+ str:"Порфировая (много крупных зелёных вкрапленников оливина).", tex:"Массивная, иногда миндалекаменная.",
+ col:"Чёрный, тёмно-зелёный с зелёными «глазками» оливина.",
+ test:"Тяжёлый, HCl — нет.",
+ diag:"Тёмная мелкозернистая основная масса, усеянная многочисленными зелёными стекловатыми зёрнами оливина (иногда больше половины объёма).",
+ conf:"Базальт (вкрапленников оливина мало или нет), дунит (полнокристаллический, без основной массы), кимберлит (есть пироп и обломки).",
+ gen:"Излияние очень горячей, богатой магнием лавы или базальтовой лавы, обогащённой накопившимися кристаллами оливина.",
+ occ:"Потоки, силлы, дайки, обычно в траппах и океанических островах.",
+ vars:"Оливиновый пикрит, пикробазальт, меймечит (калиевый, Сибирь).",
+ use:"Щебень; с пикритовыми интрузиями связаны медно-никелевые руды (Норильск).",
+ loc:"Норильск (Сибирские траппы), Гавайи, Гренландия, Маймеча-Котуйская провинция (меймечиты).",
+ extra:"Название — от греч. «пикрос» — горький (горькие — магниевые соли): намёк на высокий магний."},
+
+{id:"komatiit", n:"Коматиит", syn:"коматиит, спинифекс", g:"uo", f:"e",
+ cls:"Магматическая → эффузивная → ультраосновная (ультрамафическая лава).",
+ x:"SiO₂ 40–45 %, MgO > 18 %, очень мало щелочей.",
+ comp:"Оливин и пироксен в виде длинных скелетных кристаллов + стекло (обычно заменено хлоритом и серпентином).",
+ str:"Структура спинифекс — длинные (до десятков см) пластинчатые и игольчатые кристаллы оливина, растущие веером, как трава спинифекс.", tex:"Массивная, в кровле потоков — спинифексовая.",
+ col:"Тёмно-зелёный, зеленовато-серый.",
+ test:"Мягковат из-за вторичных хлорита и серпентина, HCl — нет.",
+ diag:"Тёмно-зелёная порода с решёткой длинных тонких пластинок или игл, расходящихся веером или перекрещивающихся (спинифекс).",
+ conf:"Пикрит (вкрапленники изометричные, не скелетные), серпентинит (нет спинифекса).",
+ gen:"Излияние очень горячей (1600 °C) лавы мантийного происхождения в архее, когда мантия была горячее. Быстрое остывание дало скелетные кристаллы оливина.",
+ occ:"Потоки в зеленокаменных поясах архея (возраст обычно > 2,5 млрд лет).",
+ vars:"Перидотитовый и базальтовый коматиит.",
+ use:"Вмещает медно-никелевые руды (Камбалда, Австралия).",
+ loc:"Карелия (Костомукша, Ветреный пояс), Кольский полуостров, Барбертон (ЮАР — река Коматипорт).",
+ extra:"Лавы такого состава после архея почти не изливались — это свидетельство того, что ранняя Земля была горячее. Есть в Карелии, рядом с Петербургом!"},
+
+/* ===================== ОСНОВНЫЕ ===================== */
+{id:"gabbro", n:"Габбро", syn:"габбро, оливиновое габбро, роговообманковое габбро", g:"osn", f:"i",
+ cls:"Магматическая → интрузивная (глубинная) → основная (базит, мафит), нормальный ряд. Интрузивный аналог базальта.",
+ x:"SiO₂ 45–52 %. Мезо-меланократовая (цветной индекс 35–65).",
+ comp:"Основной плагиоклаз (лабрадор–битовнит) ~ 50 % + моноклинный пироксен (авгит, диаллаг) 35–50 % ± оливин, роговая обманка. Кварца нет. На слайде: 35–35 % Px ± Ol, Hbln + Pl.",
+ str:"Полнокристаллическая, равномернозернистая, средне-крупнозернистая (габбровая).", tex:"Массивная, иногда полосчатая (расслоенная).",
+ col:"Тёмно-серый, чёрный с белыми или серыми пятнами плагиоклаза, «соль с перцем»; иногда зеленоватый.",
+ test:"Тяжёлый (≈ 3). HCl — нет. Плагиоклаз и пироксен царапают стекло.",
+ diag:"Тёмная крупнозернистая порода, в которой примерно поровну чёрного пироксена и серого или белого плагиоклаза. Кварца нет. Плагиоклаз иногда с синеватой иризацией.",
+ conf:"Диорит (светлее, в основном роговая обманка, а не пироксен), норит (ромбический пироксен, бронзовый отлив), диабаз (мелкозернистый, офитовая структура), анортозит (почти один плагиоклаз).",
+ gen:"Медленное остывание базальтовой магмы на глубине. Нижняя часть океанической коры сложена габбро.",
+ occ:"Лополиты, силлы, расслоенные интрузии, штоки; слой 3 океанической коры в офиолитах.",
+ vars:"Оливиновое габбро, роговообманковое, габбро-норит, лейкогаббро, меланогаббро, титаномагнетитовое габбро.",
+ use:"Облицовочный и памятный камень («чёрный гранит»), щебень; с габбро связаны руды Cu, Ni, Pt, Ti, V, Fe.",
+ loc:"Карелия, Кольский полуостров (Мончегорск), Урал, Норильск, Дулут (США), Бушвельд (ЮАР).",
+ extra:"Название — от местечка Габбро в Тоскане. В строительстве чёрное габбро продают как «чёрный гранит», хотя кварца в нём нет."},
+
+{id:"norit", n:"Норит", syn:"норит, габбро-норит", g:"osn", f:"i",
+ cls:"Магматическая → интрузивная → основная, нормальный ряд; разновидность габбро.",
+ x:"SiO₂ 45–52 %.",
+ comp:"Основной плагиоклаз + ромбический пироксен (гиперстен, бронзит) вместо моноклинного; иногда оливин.",
+ str:"Полнокристаллическая, средне-крупнозернистая.", tex:"Массивная, полосчатая.",
+ col:"Тёмно-серый, буроватый; пироксен с бронзовым или медным отливом.",
+ test:"Тяжёлый, HCl — нет.",
+ diag:"Как габбро, но тёмные зёрна пироксена отливают бронзой и буровато-зелёные (гиперстен, бронзит).",
+ conf:"Габбро (моноклинный пироксен, чёрно-зелёный без бронзового отлива), диорит (роговая обманка).",
+ gen:"Кристаллизация основной магмы, бедной кальцием, в крупных расслоенных интрузиях.",
+ occ:"Слои в расслоенных интрузиях, лополиты.",
+ vars:"Габбро-норит, оливиновый норит.",
+ use:"Облицовочный камень; с норитами связаны руды Ni, Cu, Pt (Садбери, Бушвельд).",
+ loc:"Мончегорский плутон (Кольский), Садбери (Канада — норит в астроблеме), Бушвельд (ЮАР).",
+ extra:"Название — от Норвегии (Norge). Садберийские нориты, возможно, выплавились при падении огромного метеорита 1,85 млрд лет назад."},
+
+{id:"troktolit", n:"Троктолит", syn:"троктолит, форелевый камень", g:"osn", f:"i",
+ cls:"Магматическая → интрузивная → основная; разновидность габбро без пироксена.",
+ x:"SiO₂ около 45 %.",
+ comp:"Основной плагиоклаз + оливин, пироксена мало или нет.",
+ str:"Полнокристаллическая, средне-крупнозернистая.", tex:"Массивная, пятнистая.",
+ col:"Светло-серый плагиоклазовый фон с тёмными (бурыми, чёрными, зелёными) пятнами оливина.",
+ test:"Тяжёлый, HCl — нет.",
+ diag:"Светлая плагиоклазовая масса с рассеянными тёмными округлыми пятнышками изменённого оливина — похоже на пятнистую шкуру форели.",
+ conf:"Габбро (тёмных минералов больше, это пироксен), анортозит (почти нет тёмных).",
+ gen:"Кумулаты расслоенных основных интрузий: накопление кристаллов плагиоклаза и оливина.",
+ occ:"Слои в расслоенных массивах.", vars:"Оливиновый лейкогаббро.",
+ use:"Декоративный камень.", loc:"Кольский полуостров, Дулутский комплекс (США), Шотландия.",
+ extra:"Немецкое название Forellenstein — «форелевый камень»."},
+
+{id:"anortozit", n:"Анортозит", syn:"анортозит, плагиоклазит", g:"osn", f:"i",
+ cls:"Магматическая → интрузивная → основная; почти мономинеральная плагиоклазовая порода.",
+ x:"SiO₂ 50–55 %, много Al₂O₃ и CaO. Лейкократовая (цветной индекс < 10).",
+ comp:"Плагиоклаз (лабрадор, андезин, битовнит) > 90 %, немного пироксена, ильменита, магнетита.",
+ str:"Полнокристаллическая, крупно-гигантозернистая.", tex:"Массивная.",
+ col:"Светло-серый, белый, тёмно-серый, иногда почти чёрный; часто с синей иризацией.",
+ test:"HCl — нет. Плагиоклаз царапает стекло, на сколах видны блестящие плоскости спайности и тонкая двойниковая штриховка.",
+ diag:"Порода почти целиком из крупных кристаллов плагиоклаза; темноцветных очень мало, хотя сама порода может быть тёмно-серой.",
+ conf:"Лабрадорит (разновидность анортозита с сильной иризацией), мрамор (вскипает, мягкий), кварцит (нет спайности).",
+ gen:"Накопление (флотация) кристаллов плагиоклаза в огромных магматических камерах; массивные анортозиты образовались в протерозое. Анортозиты слагают светлые «материки» Луны.",
+ occ:"Крупные массивы-плутоны (тысячи км²), слои в расслоенных интрузиях.",
+ vars:"Лабрадорит, андезиновый анортозит, габбро-анортозит.",
+ use:"Облицовочный камень, сырьё для алюминия (перспективное), титан (ильменит).",
+ loc:"Украина (Коростенский плутон), Кольский полуостров, Канада, Норвегия; Луна.",
+ extra:"Светлые районы Луны («материки») сложены анортозитом — его привезли «Аполлоны». Значит, Луна когда-то была покрыта океаном магмы, на котором всплывал плагиоклаз."},
+
+{id:"labradorit", n:"Лабрадорит", syn:"лабрадорит, лабрадоровый анортозит", g:"osn", f:"i",
+ cls:"Магматическая → интрузивная → основная; анортозит, сложенный лабрадором.",
+ x:"SiO₂ около 52 %.",
+ comp:"Лабрадор (плагиоклаз № 50–70) более 90 %, немного пироксена, ильменита.",
+ str:"Крупно-гигантозернистая (кристаллы до 10–20 см).", tex:"Массивная.",
+ col:"Тёмно-серый, почти чёрный, с переливами синего, голубого, зелёного, золотистого цвета (иризация, лабрадоресценция).",
+ test:"HCl — нет; царапает стекло.",
+ diag:"Тёмная порода из крупных кристаллов плагиоклаза; при повороте образца отдельные кристаллы вспыхивают яркой синей или зелёной иризацией.",
+ conf:"Габбро (много тёмного пироксена), ларвикит (щелочной сиенит с иризацией, бывает в облицовке), анортозит без иризации.",
+ gen:"Как у анортозитов — накопление кристаллов лабрадора в крупных протерозойских плутонах.",
+ occ:"Массивы анортозитов.", vars:"Спектролит (Финляндия) — с особенно ярким радужным отливом.",
+ use:"Облицовка, памятники, поделки: облицовка мавзолея Ленина в Москве, цоколи зданий, отделка станций метро.",
+ loc:"Украина (Головинское месторождение, Житомирская обл.), Финляндия (Юленмаа — спектролит), полуостров Лабрадор (Канада) — отсюда название.",
+ extra:"Иризация возникает из-за интерференции света на тончайших пластинках распада внутри кристалла лабрадора (как радужные плёнки бензина)."},
+
+{id:"gabbro_diabaz", n:"Габбро-диабаз", syn:"габбро-диабаз, габбро-долерит, онежский диабаз", g:"osn", f:"h",
+ cls:"Магматическая → гипабиссальная (субвулканическая) → основная; промежуточная между габбро и диабазом.",
+ x:"SiO₂ 45–52 %.",
+ comp:"Основной плагиоклаз + авгит ± оливин, магнетит, вторичные хлорит, эпидот.",
+ str:"Полнокристаллическая, среднезернистая, офитовая (габбро-офитовая): лейсты плагиоклаза «вросли» в пироксен.", tex:"Массивная.",
+ col:"Тёмно-серый, чёрный, зеленовато-чёрный.",
+ test:"Тяжёлый, очень прочный, HCl — нет.",
+ diag:"Тёмная среднезернистая порода: зёрна видны, но мельче, чем у габбро; на полированной поверхности заметны вытянутые светлые палочки плагиоклаза среди чёрного пироксена.",
+ conf:"Габбро (крупнее, зерно изометричное), диабаз (мельче, зёрна почти не видны), диорит (светлее, роговая обманка).",
+ gen:"Застывание базальтовой магмы на небольшой глубине в виде пластовых тел и даек.",
+ occ:"Силлы, дайки, пластовые интрузии.", vars:"Оливиновый габбро-диабаз.",
+ use:"Брусчатка и облицовка, щебень. Петербург: мостовые, набережные, Ростральные колонны (основания), Исаакиевский собор (цоколь).",
+ loc:"Карелия: Ропручей, Шокша, Онежское озеро — знаменитый «онежский диабаз»; остров Валаам (Ладога).",
+ extra:"Мостовые и набережные старого Петербурга во многом выложены карельским габбро-диабазом: он очень прочный и не скользит. Не путай с шокшинским кварцитом — малиновым камнем того же Прионежья (это метаморфическая порода)."},
+
+{id:"diabaz", n:"Диабаз (долерит)", syn:"диабаз, долерит, трапп", g:"osn", f:"h",
+ cls:"Магматическая → гипабиссальная / палеотипная излившаяся → основная. В русской традиции диабаз — палеотипный (древний, изменённый) аналог базальта.",
+ x:"SiO₂ 45–52 %.",
+ comp:"Основной плагиоклаз + авгит ± оливин; вторичные хлорит, эпидот, актинолит (дают зеленоватый оттенок).",
+ str:"Полнокристаллическая мелкозернистая, офитовая (диабазовая): лейсты плагиоклаза, промежутки заполнены пироксеном.", tex:"Массивная.",
+ col:"Тёмно-серый, чёрный, зеленовато-чёрный.",
+ test:"Тяжёлый, очень вязкий и прочный. HCl — нет (порошок изменённого может слабо вскипать из-за кальцита).",
+ diag:"Тёмная плотная мелкозернистая порода: в лупу видны мелкие светлые палочки плагиоклаза в тёмной массе. Звенит при ударе.",
+ conf:"Базальт (более тонкий, часто пористый, свежий), габбро-диабаз (крупнее), андезит/порфирит (светлее, порфировый), роговик (мелкозернистый, раскалывается с острыми краями).",
+ gen:"Застывание базальтовой магмы на малой глубине (дайки, силлы) или древние, изменённые базальтовые покровы.",
+ occ:"Дайки, силлы, покровы; траппы.",
+ vars:"Оливиновый диабаз, кварцевый диабаз, спилит (альбитизированный подводный диабаз).",
+ use:"Брусчатка, бордюрный камень, щебень, каменное литьё.",
+ loc:"Карелия (Онежское озеро), Сибирские траппы (Тунгусская синеклиза), Кольский полуостров.",
+ extra:"В англоязычной литературе такую породу называют dolerite (Великобритания) или diabase (США). Траппы — от швед. trappa «лестница»: покровы на склонах образуют ступени."},
+
+{id:"bazalt", n:"Базальт", syn:"базальт, оливиновый базальт, толеит", g:"osn", f:"e",
+ cls:"Магматическая → эффузивная (излившаяся) → основная, нормальный ряд. Эффузивный аналог габбро.",
+ x:"SiO₂ 45–52 %.",
+ comp:"Основной плагиоклаз + авгит ± оливин, магнетит, вулканическое стекло. Вкрапленники — оливин, пироксен, плагиоклаз (слайд: «основная масса — стекло, порфировые вкрапленники Px, Ol, Pl»).",
+ str:"Афанитовая (зёрна не видны) или порфировая; основная масса скрытокристаллическая или стекловатая.", tex:"Массивная, пористая (пузыристая), миндалекаменная; столбчатая отдельность в потоках.",
+ col:"Чёрный, тёмно-серый; выветрелый — бурый.",
+ test:"Тяжёлый (≈ 2,9–3). HCl — нет. Может слабо притягивать магнит (магнетит).",
+ diag:"Тяжёлая чёрная плотная порода без видимых зёрен, иногда с мелкими зелёными зёрнами оливина и газовыми пустотами. Излом неровный.",
+ conf:"Андезит (светлее — серый, легче, вкрапленники плагиоклаза и роговой обманки), диабаз (в лупу видна офитовая структура, зеленоватый), обсидиан (стеклянный блеск, раковистый излом), аргиллит (мягкий, слоистый).",
+ gen:"Излияние базальтовой лавы — самого распространённого типа: на срединно-океанических хребтах, на горячих точках (Гавайи, Исландия), в траппах. Быстрое остывание — кристаллы не успевают вырасти.",
+ occ:"Покровы, потоки, лавовые трубы, подушечные лавы (под водой), дайки; столбчатая отдельность.",
+ vars:"Оливиновый, толеитовый, щелочной базальт, миндалекаменный, пористый, порфировый, подушечные лавы.",
+ use:"Щебень, каменное литьё, базальтовое волокно (утеплитель, базальтовая вата), брусчатка.",
+ loc:"Сибирские траппы, Камчатка, Исландия, Гавайи, плато Декан (Индия); дно всех океанов.",
+ extra:"Базальт — самая распространённая порода поверхности Земли: из него сложено всё дно океанов. Столбчатая отдельность (шестигранные столбы) — это трещины сжатия при остывании (Мостовая гигантов, Ирландия)."},
+
+{id:"bazalt_mindal", n:"Миндалекаменный базальт", syn:"миндалекаменный базальт, мандельштейн, миндалекаменная лава", g:"osn", f:"e",
+ cls:"Магматическая → эффузивная → основная; базальт с миндалекаменной текстурой.",
+ x:"SiO₂ 45–52 %.",
+ comp:"Базальтовая основная масса + миндалины — пустоты, заполненные вторичными минералами: кальцитом, халцедоном, агатом, цеолитами, хлоритом, эпидотом, самородной медью.",
+ str:"Афанитовая или порфировая основная масса.", tex:"Миндалекаменная: округлые и вытянутые светлые или зелёные «миндалины».",
+ col:"Тёмно-серый, бурый, зеленоватый с белыми, зелёными, розовыми миндалинами.",
+ test:"Миндалины кальцита вскипают в HCl, халцедоновые — нет и царапают стекло.",
+ diag:"Тёмная плотная порода с рассеянными округлыми включениями миндалевидной формы, заполненными светлым или зелёным минералом.",
+ conf:"Пористый базальт и шлак (пустоты пустые), порфировый базальт (вкрапленники — кристаллы с гранями, а не округлые заполненные пустоты), конгломерат (обломочный, вокруг галек цемент).",
+ gen:"Газовые пузыри в застывшей лаве позже заполнились минералами из циркулирующих гидротермальных растворов.",
+ occ:"Кровля лавовых потоков и покровов.", vars:"Агатовый, цеолитовый, медистый мандельштейн.",
+ use:"Источник агатов, цеолитов; на оз. Верхнем (США) — самородной меди.",
+ loc:"Сибирские траппы (Нижняя Тунгуска — агаты, исландский шпат), Карелия (древние лавы Суйсари), Индия (Декан — цеолиты).",
+ extra:"Название от нем. Mandelstein — «миндальный камень». Агаты образуются именно в миндалинах."},
+
+{id:"shlak", n:"Вулканический шлак (пористый базальт)", syn:"шлак, вулканический шлак, скория, пористый базальт", g:"osn", f:"e",
+ cls:"Магматическая → эффузивная → обычно основная (базальтовая, андезибазальтовая) лава с пористой текстурой.",
+ x:"SiO₂ 45–55 %.",
+ comp:"Базальтовое стекло, микролиты плагиоклаза, пироксена, оливина; оксиды железа.",
+ str:"Стекловатая, гиалиновая, афанитовая.", tex:"Пористая (пузыристая, ноздреватая): пустоты занимают 30–80 % объёма.",
+ col:"Чёрный, красно-бурый (окисленный).",
+ test:"Тонет в воде (в отличие от пемзы), лёгкий по сравнению с плотным базальтом. HCl — нет.",
+ diag:"Тёмная (чёрная или красная) губчатая порода с крупными неправильными пустотами с острыми стенками; шершавая.",
+ conf:"Пемза (светлая, очень лёгкая, плавает, поры мелкие и вытянутые), миндалекаменный базальт (пустоты заполнены), туф (обломочный).",
+ gen:"Выделение газов из базальтовой лавы при извержении; образуется в кровле потоков (аа-лавы) и выбрасывается в виде шлаковых бомб и лапиллей, слагает шлаковые конусы.",
+ occ:"Шлаковые конусы, кровля потоков, вулканические бомбы.", vars:"Красный (окисленный) и чёрный шлак, аа-лава.",
+ use:"Лёгкий заполнитель бетонов (шлакоблоки), дренаж, ландшафтный дизайн, фильтры.",
+ loc:"Камчатка (Толбачик), Курилы, Кавказ (Армения — красный туф и шлак), Исландия, Этна.",
+ extra:"Не путать с металлургическим шлаком — отходом плавки руды."},
+
+/* ===================== СРЕДНИЕ ===================== */
+{id:"diorit", n:"Диорит", syn:"диорит, роговообманковый диорит", g:"sred", f:"i",
+ cls:"Магматическая → интрузивная → средняя, нормальный ряд. Интрузивный аналог андезита.",
+ x:"SiO₂ 52–65 %. Мезократовая (цветной индекс 20–40).",
+ comp:"Средний плагиоклаз (андезин) 65–70 % + роговая обманка; реже пироксен, биотит; кварц до 5 % (слайд: Pl 65–70 % + Hbln, реже Px, в малых количествах Qz, Bt).",
+ str:"Полнокристаллическая, средне-мелкозернистая, равномернозернистая.", tex:"Массивная, иногда трахитоидная или такситовая.",
+ col:"Серый, зеленовато-серый, пёстрый «соль с перцем» (белый плагиоклаз и чёрная роговая обманка).",
+ test:"HCl — нет. Плагиоклаз царапает стекло.",
+ diag:"Пёстрая чёрно-белая порода без розового полевого шпата и почти без кварца: белый плагиоклаз и чёрные удлинённые блестящие зёрна роговой обманки, примерно в отношении 2 : 1 или 3 : 1.",
+ conf:"Гранит и гранодиорит (есть серый кварц, розовый КПШ), габбро (темнее, пироксен, основной плагиоклаз), сиенит (розовый калиевый полевой шпат, мало тёмных).",
+ gen:"Кристаллизация среднего расплава на глубине: дифференциация базальтовой магмы, смешение магм, плавление в зонах субдукции (островные дуги и активные окраины).",
+ occ:"Штоки, небольшие массивы, краевые части гранитоидных плутонов, дайки.",
+ vars:"Кварцевый диорит, пироксеновый, биотитовый диорит, монцодиорит.",
+ use:"Облицовочный и бутовый камень, щебень.",
+ loc:"Урал, Кавказ, Карелия, Кольский полуостров.",
+ extra:"Стела Хаммурапи (законы Вавилона) вырезана из чёрного диорита."},
+
+{id:"kv_diorit", n:"Кварцевый диорит (тоналит)", syn:"кварцевый диорит, тоналит", g:"sred", f:"i",
+ cls:"Магматическая → интрузивная → средняя (переходная к кислым), нормальный ряд.",
+ x:"SiO₂ 58–65 %.",
+ comp:"Средний плагиоклаз + роговая обманка, биотит + кварц 5–20 %; калиевого полевого шпата почти нет.",
+ str:"Полнокристаллическая, среднезернистая.", tex:"Массивная, иногда гнейсовидная.",
+ col:"Серый, светло-серый с чёрными пятнами.",
+ test:"HCl — нет.",
+ diag:"Серая пёстрая порода: белый плагиоклаз, чёрные биотит и роговая обманка, плюс заметные серые стекловатые зёрна кварца. Розового полевого шпата нет.",
+ conf:"Диорит (кварца почти нет), гранодиорит (есть немного розового КПШ), гранит (много КПШ и кварца).",
+ gen:"Плутоны островных дуг и активных континентальных окраин; древние тоналиты слагают архейские ТТГ-комплексы (тоналит-трондьемит-гранодиорит).",
+ occ:"Батолиты и штоки, архейские гнейсовые комплексы.", vars:"Тоналит (по названию альпийского перевала Тонале), трондьемит (почти без тёмных).",
+ use:"Облицовочный камень, щебень.", loc:"Карелия (архейские ТТГ), Анды, Альпы (Тонале).",
+ extra:"Древнейшие породы Земли (гнейсы Акаста, 4,0 млрд лет) — метаморфизованные тоналиты."},
+
+{id:"andezit", n:"Андезит", syn:"андезит, роговообманковый андезит, пироксеновый андезит", g:"sred", f:"e",
+ cls:"Магматическая → эффузивная (кайнотипная) → средняя, нормальный ряд. Эффузивный аналог диорита.",
+ x:"SiO₂ 52–65 %.",
+ comp:"Вкрапленники среднего плагиоклаза, роговой обманки, пироксена, биотита в основной массе из микролитов плагиоклаза и стекла.",
+ str:"Порфировая (вкрапленники 1–5 мм) с микролитовой или стекловатой основной массой.", tex:"Массивная, иногда флюидальная, пористая.",
+ col:"Серый, тёмно-серый, буровато-серый, зеленовато-серый, лиловый.",
+ test:"HCl — нет. Легче базальта.",
+ diag:"Серая порфировая порода: в плотной серой массе белые таблички плагиоклаза и чёрные иголочки роговой обманки или короткие призмы пироксена. Светлее и легче базальта.",
+ conf:"Базальт (чёрный, тяжёлый, вкрапленники оливина), дацит (светлее, есть кварц во вкрапленниках), трахит (шероховатый, вкрапленники санидина), порфирит (то же, но древний, изменённый, зеленоватый).",
+ gen:"Извержения вулканов зон субдукции: островные дуги и активные окраины континентов. Вязкая лава даёт взрывные извержения.",
+ occ:"Лавовые потоки, купола, стратовулканы, экструзии, дайки.",
+ vars:"Роговообманковый, пироксеновый, биотитовый андезит; андезибазальт.",
+ use:"Кислотоупорный материал, щебень, облицовка.",
+ loc:"Камчатка, Курилы, Кавказ (Эльбрус, Казбек), Анды — отсюда название.",
+ extra:"Назван по Андам. Андезитовая линия — граница вокруг Тихого океана: внутри — базальты, снаружи — андезиты островных дуг."},
+
+{id:"porfirit", n:"Порфирит", syn:"порфирит, андезитовый порфирит, диоритовый порфирит, андезит-порфирит", g:"sred", f:"e",
+ cls:"Магматическая → эффузивная палеотипная (древняя, изменённая) или гипабиссальная → средняя. Палеотипный аналог андезита.",
+ x:"SiO₂ 52–65 %.",
+ comp:"Вкрапленники плагиоклаза (часто соссюритизированного — зеленоватого), роговой обманки, пироксена; основная масса раскристаллизована, с вторичными хлоритом, эпидотом, кальцитом.",
+ str:"Порфировая.", tex:"Массивная, миндалекаменная.",
+ col:"Зеленовато-серый, серо-зелёный, буро-лиловый.",
+ test:"HCl — может слабо вскипать (вторичный кальцит). Плотный.",
+ diag:"Зеленоватая плотная порода с белыми или зеленоватыми таблитчатыми вкрапленниками плагиоклаза и тёмными — роговой обманки. Свежего блеска нет: всё замутнено вторичными изменениями.",
+ conf:"Андезит (свежий, серый, молодой), кварцевый порфир (есть вкрапленники кварца, светлый), диабаз (нет порфировых вкрапленников).",
+ gen:"Древние (палеозойские и старше) андезитовые лавы и субвулканические тела, затронутые низкотемпературными изменениями.",
+ occ:"Покровы, дайки, субвулканические тела.", vars:"Андезитовый, диоритовый, базальтовый, плагиоклазовый порфирит.",
+ use:"Щебень, облицовка.", loc:"Урал, Казахстан, Кавказ, Алтай.",
+ extra:"Термины «порфирит», «диабаз», «кварцевый порфир» — палеотипные названия, принятые в русской петрографии; за рубежом их почти не используют."},
+
+{id:"sienit", n:"Сиенит", syn:"сиенит, нормальный сиенит, щелочной сиенит", g:"sred", f:"i",
+ cls:"Магматическая → интрузивная → средняя; щелочной (субщелочной) ряд (по слайду — щелочной ряд, без кварца).",
+ x:"SiO₂ 55–65 %, много K₂O и Na₂O.",
+ comp:"Калиевый полевой шпат (ортоклаз, микроклин) > 30 %, плагиоклаз, роговая обманка, биотит ± пироксен. Кварца нет или < 5 % (слайд: KFsp > 30 %, Pl и Hbln, Bt ± Px).",
+ str:"Полнокристаллическая, средне-крупнозернистая, иногда порфировидная.", tex:"Массивная, трахитоидная (кристаллы полевого шпата лежат параллельно).",
+ col:"Розовый, серовато-розовый, красный, серый.",
+ test:"HCl — нет. На полевом шпате блестят плоскости спайности.",
+ diag:"Похож на гранит (розовый полевой шпат + немного тёмных), но кварца нет: нет серых стекловатых зёрен без спайности.",
+ conf:"Гранит (обязательно есть кварц, > 20 %), диорит (белый плагиоклаз, больше тёмных), нефелиновый сиенит (есть серый жирный нефелин), монцонит (КПШ и плагиоклаза поровну).",
+ gen:"Кристаллизация магм повышенной щёлочности в континентальных рифтах и внутриплитных обстановках; дифференциация щелочно-базальтовой магмы.",
+ occ:"Штоки, небольшие массивы, дайки, кольцевые интрузии.",
+ vars:"Кварцевый сиенит, щелочной (эгириновый) сиенит, ларвикит (с иризирующим полевым шпатом).",
+ use:"Облицовка (ларвикит — «синий гранит»), сырьё для керамики и стекла.",
+ loc:"Урал (Ильменские горы — миаскит), Кольский полуостров, Норвегия (Ларвик), Египет (Сиена — Асуан, откуда название, хотя там на самом деле гранит).",
+ extra:"Название — от древнего г. Сиена (Асуан) в Египте; парадокс: там добывали гранит, а не сиенит."},
+
+{id:"monzonit", n:"Монцонит", syn:"монцонит, кварцевый монцонит", g:"sred", f:"i",
+ cls:"Магматическая → интрузивная → средняя, субщелочная.",
+ x:"SiO₂ 55–63 %.",
+ comp:"Калиевый полевой шпат и плагиоклаз примерно поровну + роговая обманка, пироксен, биотит; кварц < 5 % (в кварцевом монцоните — до 20 %).",
+ str:"Полнокристаллическая, среднезернистая, иногда пойкилитовая.", tex:"Массивная.",
+ col:"Серый, розовато-серый, пёстрый.",
+ test:"HCl — нет.",
+ diag:"Пёстрая порода, где видны и розоватый калиевый полевой шпат, и белый плагиоклаз примерно в равных количествах, плюс 20–30 % тёмных; кварца мало.",
+ conf:"Сиенит (КПШ преобладает), диорит (почти нет КПШ), гранодиорит (много кварца).",
+ gen:"Кристаллизация магм субщелочного ряда; часто краевые фации сиенитовых и гранитовых плутонов.",
+ occ:"Штоки, небольшие интрузии.", vars:"Кварцевый монцонит, монцодиорит, монцогаббро.",
+ use:"Облицовка; с монцонитами связаны медно-порфировые месторождения.",
+ loc:"Монцони (Италия) — откуда название, Кавказ, Урал, Забайкалье.",
+ extra:"Медно-порфировые руды (главный источник меди в мире) часто связаны со штоками кварцевых монцонитов."},
+
+{id:"trahit", n:"Трахит", syn:"трахит, санидиновый трахит", g:"sred", f:"e",
+ cls:"Магматическая → эффузивная → средняя, щелочной ряд. Эффузивный аналог сиенита.",
+ x:"SiO₂ 58–65 %, много щелочей.",
+ comp:"Вкрапленники санидина (прозрачный калиевый полевой шпат) и тёмноцветных (биотит, роговая обманка, авгит) в основной массе из микролитов полевого шпата.",
+ str:"Порфировая, трахитовая (микролиты полевого шпата лежат параллельно, обтекая вкрапленники).", tex:"Массивная, пористая, флюидальная.",
+ col:"Светло-серый, желтовато-серый, розоватый, белый.",
+ test:"HCl — нет. Шероховатый на ощупь.",
+ diag:"Светлая шершавая на ощупь порода (как наждачка) с блестящими стекловатыми табличками санидина. Кварца нет.",
+ conf:"Андезит (темнее, вкрапленники плагиоклаза и роговой обманки, не шершавый), риолит (есть кварц), фонолит (звенит, зеленоватый, раскалывается на плитки), туф (обломочный).",
+ gen:"Излияние щелочных лав в рифтовых зонах, на океанических островах, в поздних стадиях вулканизма.",
+ occ:"Купола, экструзии, потоки.", vars:"Кварцевый трахит, щелочной трахит, трахиандезит.",
+ use:"Облицовка, кислотоупорный материал.", loc:"Кавказ (Эльбрус), Италия (Флегрейские поля), Германия (Драхенфельс), Восточно-Африканский рифт.",
+ extra:"Название — от греч. «трахис» — шероховатый. Кёльнский собор построен из трахита Драхенфельса."},
+
+{id:"ortofir", n:"Ортофир", syn:"ортофир, ортоклазовый порфир, трахитовый порфир", g:"sred", f:"e",
+ cls:"Магматическая → эффузивная палеотипная или гипабиссальная → средняя, щелочной ряд. Палеотипный аналог трахита.",
+ x:"SiO₂ 58–65 %.",
+ comp:"Вкрапленники ортоклаза (розовые, кирпичные) в тонкозернистой основной массе из полевых шпатов; кварца нет.",
+ str:"Порфировая.", tex:"Массивная.",
+ col:"Розовый, красно-бурый, коричнево-розовый.",
+ test:"HCl — нет.",
+ diag:"Красновато-бурая плотная порода с розовыми табличками ортоклаза, без вкрапленников кварца.",
+ conf:"Кварцевый порфир (есть округлые серые вкрапленники кварца), трахит (свежий, шершавый, светлее).",
+ gen:"Древние трахитовые лавы и субвулканические тела.", occ:"Дайки, покровы, субвулканические тела.",
+ vars:"Кварцевый ортофир.", use:"Облицовка, щебень.", loc:"Урал, Казахстан, Тянь-Шань.",
+ extra:"«Орто» — от ортоклаза. Ромб-порфир Норвегии (с ромбовидными вкрапленниками) — родственная порода."},
+
+/* ===================== КИСЛЫЕ ===================== */
+{id:"granit", n:"Гранит", syn:"гранит, биотитовый гранит, двуслюдяной гранит, лейкогранит, аляскит", g:"kisl", f:"i",
+ cls:"Магматическая → интрузивная (глубинная) → кислая, нормальный ряд. Интрузивный аналог риолита (липарита).",
+ x:"SiO₂ > 65 % (обычно 70–75 %). Лейкократовая (цветной индекс 5–15).",
+ comp:"Кварц 25–35 %, калиевый полевой шпат 35–40 %, кислый плагиоклаз 20–25 %, цветные — биотит, реже роговая обманка, мусковит (по слайду лекции 4).",
+ str:"Полнокристаллическая, равномернозернистая (гранитовая) или порфировидная; мелко-, средне-, крупнозернистая.", tex:"Массивная, иногда гнейсовидная или шлировая.",
+ col:"Розовый, красный, серый, белый; с чёрными точками биотита.",
+ test:"HCl — нет. Кварц и полевой шпат царапают стекло.",
+ diag:"Три сорта зёрен: розовый или белый полевой шпат с блестящими плоскостями спайности, серый стекловатый кварц без спайности (как кусочки льда) и чёрные чешуйки биотита. Зёрна видны глазом.",
+ conf:"Сиенит (нет кварца), гранодиорит (кварца < 25 %, больше плагиоклаза и тёмных), гнейс (полосчатость, ориентировка), пегматит (гигантские кристаллы), аркоза (обломочная, зёрна окатаны и сцементированы).",
+ gen:"Кристаллизация кислой магмы на глубине 2–20 км. Магма образуется при плавлении континентальной коры (S-граниты — по осадочным, I-граниты — по магматическим породам) или при дифференциации.",
+ occ:"Батолиты (сотни и тысячи км²), штоки, лакколиты, дайки (по слайду: батолиты, штоки, лакколиты, лополиты, дайки, силлы).",
+ vars:"Биотитовый, роговообманковый, двуслюдяной, мусковитовый гранит, лейкогранит (почти без тёмных), аляскит, рапакиви, порфировидный гранит, плагиогранит.",
+ use:"Облицовочный и памятный камень, брусчатка, щебень; с гранитами связаны руды олова, вольфрама, молибдена, редких металлов.",
+ loc:"Карелия, Ленобласть (Выборгский массив, Приозерск), Кольский полуостров, Урал, Украинский щит.",
+ extra:"Граниты почти не встречаются за пределами Земли: для их образования нужна вода и континентальная кора. «Гранит» — от лат. granum «зерно»."},
+
+{id:"granit_rapakivi", n:"Гранит рапакиви", syn:"рапакиви, гранит-рапакиви, выборгит, питерлит", g:"kisl", f:"i",
+ cls:"Магматическая → интрузивная → кислая; особая разновидность гранита с овоидами.",
+ x:"SiO₂ 70–75 %.",
+ comp:"Крупные (2–5 см) округлые овоиды калиевого полевого шпата (розового, красного), окружённые каймой белого или зеленоватого олигоклаза; между ними — кварц, биотит, роговая обманка.",
+ str:"Порфировидная, структура рапакиви (овоиды в оболочке плагиоклаза).", tex:"Массивная.",
+ col:"Красный, кирпично-розовый, бурый с зеленоватыми каймами.",
+ test:"HCl — нет. Легко выветривается (рассыпается в дресву).",
+ diag:"Крупные круглые «яйца» розового полевого шпата в белой или зеленоватой оболочке плагиоклаза, между ними — тёмный кварц и биотит.",
+ conf:"Порфировидный гранит (вкрапленники с гранями, без оболочек), сиенит (нет кварца).",
+ gen:"Анорогенные (не связанные с горообразованием) граниты протерозоя, 1,65–1,5 млрд лет; формировались над мантийными плюмами вместе с анортозитами и габбро.",
+ occ:"Крупные плутоны (Выборгский — ~18 000 км²).",
+ vars:"Выборгит (с овоидами в оболочке), питерлит (без оболочек), пюттерлит.",
+ use:"Петербург: Александрийская колонна, колонны Исаакиевского собора, гранитные набережные Невы, Гром-камень — постамент Медного всадника.",
+ loc:"Выборгский массив (Ленобласть, Финляндия), Салминский массив (Карелия), Украина (Коростень).",
+ extra:"Rapakivi по-фински — «гнилой камень»: на поверхности он быстро разрушается. Колонны Исаакиевского собора — из рапакиви карьеров Питерлакса под Выборгом."},
+
+{id:"plagiogranit", n:"Плагиогранит", syn:"плагиогранит, трондьемит", g:"kisl", f:"i",
+ cls:"Магматическая → интрузивная → кислая, нормальный ряд (натровая).",
+ x:"SiO₂ 68–75 %, Na₂O ≫ K₂O.",
+ comp:"Кварц 20–40 % + кислый плагиоклаз (олигоклаз, альбит) вместо калиевого полевого шпата; немного биотита, роговой обманки.",
+ str:"Полнокристаллическая, средне-мелкозернистая.", tex:"Массивная, гнейсовидная.",
+ col:"Белый, светло-серый (без розового цвета).",
+ test:"HCl — нет. На плагиоклазе в лупу видна тонкая двойниковая штриховка.",
+ diag:"Светлый «гранит без розового цвета»: белый плагиоклаз, серый кварц и немного биотита.",
+ conf:"Гранит (есть розовый КПШ), кварцевый диорит (меньше кварца, больше тёмных).",
+ gen:"Дифференциация базальтовой магмы (офиолиты), частичное плавление метабазальтов (архейские ТТГ).",
+ occ:"Небольшие тела, дайки, архейские гнейсовые комплексы.", vars:"Трондьемит (почти без тёмных).",
+ use:"Облицовка.", loc:"Карелия, Кольский полуостров, Урал (офиолиты), Трондхейм (Норвегия).",
+ extra:"Трондьемит назван по г. Тронхейм в Норвегии."},
+
+{id:"granodiorit", n:"Гранодиорит", syn:"гранодиорит", g:"kisl", f:"i",
+ cls:"Магматическая → интрузивная → кислая (переходная к средним), нормальный ряд. Эффузивный аналог — дацит.",
+ x:"SiO₂ 63–68 %.",
+ comp:"Кварц < 25 %, плагиоклаз преобладает над калиевым полевым шпатом, больше тёмных (биотит, роговая обманка), чем в граните (слайд: «гранит, где кварца < 25 %, Fsp представлены Pl + большее количество темноцветных»).",
+ str:"Полнокристаллическая, среднезернистая.", tex:"Массивная.",
+ col:"Серый, светло-серый, иногда слабо-розоватый, пёстрый.",
+ test:"HCl — нет.",
+ diag:"Серая пёстрая порода: белого плагиоклаза больше, чем розового КПШ; заметен серый кварц; тёмных минералов 15–25 % (больше, чем в граните).",
+ conf:"Гранит (больше кварца и розового КПШ, меньше тёмных), кварцевый диорит (почти нет КПШ), диорит (нет кварца).",
+ gen:"Самый распространённый тип гранитоидов активных континентальных окраин: плавление нижней коры с участием мантийных магм.",
+ occ:"Батолиты (Сьерра-Невада, Анды), штоки.", vars:"Роговообманковый, биотитовый гранодиорит.",
+ use:"Облицовочный камень, щебень.", loc:"Кавказ, Урал, Карелия, Анды, Сьерра-Невада (США).",
+ extra:"По объёму гранодиоритов в батолитах больше, чем собственно гранитов."},
+
+{id:"granit_porfir", n:"Гранит-порфир", syn:"гранит-порфир, гранитный порфир", g:"kisl", f:"h",
+ cls:"Магматическая → гипабиссальная → кислая.",
+ x:"SiO₂ > 65 %.",
+ comp:"Вкрапленники кварца, калиевого полевого шпата, плагиоклаза, биотита в мелкозернистой (но раскристаллизованной) основной массе того же состава.",
+ str:"Порфировая: крупные вкрапленники в мелкозернистой основной массе.", tex:"Массивная.",
+ col:"Розовый, серый, кирпично-красный.",
+ test:"HCl — нет.",
+ diag:"Светлая порода с отчётливыми вкрапленниками розового полевого шпата и серого кварца в мелкозернистой (зернистость видна в лупу) основной массе.",
+ conf:"Порфировидный гранит (основная масса крупнозернистая), кварцевый порфир и риолит (основная масса тонкая, стекловатая), гранит (равномернозернистый).",
+ gen:"Застывание гранитной магмы на небольшой глубине: часть кристаллов выросла в камере, остальное быстро раскристаллизовалось при подъёме.",
+ occ:"Дайки, штоки, апофизы гранитных массивов.", vars:"Гранодиорит-порфир.",
+ use:"Облицовка; с гранит-порфирами связаны медно-молибденовые руды.", loc:"Урал, Забайкалье, Казахстан.",
+ extra:"Порфировая структура = история в два этапа: медленный рост вкрапленников в глубине + быстрое остывание наверху."},
+
+{id:"riolit", n:"Риолит (липарит)", syn:"риолит, липарит", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная (кайнотипная) → кислая, нормальный ряд. Эффузивный аналог гранита.",
+ x:"SiO₂ > 70 %.",
+ comp:"Вкрапленники кварца, санидина, кислого плагиоклаза, биотита в стекловатой или фельзитовой основной массе.",
+ str:"Порфировая или афировая, основная масса стекловатая, фельзитовая, сферолитовая.", tex:"Флюидальная (полосчатая — следы течения вязкой лавы), массивная, пористая.",
+ col:"Светлый: белый, розовый, светло-серый, сиреневый, кремовый.",
+ test:"HCl — нет. Твёрдый, царапает стекло.",
+ diag:"Светлая плотная порода с тонкими извилистыми полосками течения (флюидальность) и мелкими вкрапленниками кварца и полевого шпата.",
+ conf:"Дацит (больше плагиоклаза, темнее), трахит (нет кварца, шершавый), кварцевый порфир (древний, изменённый), кремнистые и осадочные породы (слоистость прямая, нет вкрапленников).",
+ gen:"Извержения кислой, очень вязкой лавы. Чаще кислая магма извергается взрывом (пемза, игнимбриты), лава образует купола.",
+ occ:"Экструзивные купола, короткие толстые потоки, дайки.", vars:"Сферолитовый, флюидальный, пористый риолит.",
+ use:"Кислотоупорный материал, облицовка, сырьё для керамики.",
+ loc:"Липарские острова (Италия) — откуда «липарит», Кавказ, Армения, Камчатка, Йеллоустон.",
+ extra:"Название «риолит» — от греч. «рео» (теку) + «литос»: из-за флюидальных полос течения."},
+
+{id:"dacit", n:"Дацит", syn:"дацит", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная → кислая (умеренно-кислая), нормальный ряд. Эффузивный аналог гранодиорита.",
+ x:"SiO₂ 63–68 %.",
+ comp:"Вкрапленники плагиоклаза, кварца, роговой обманки, биотита в стекловатой или микролитовой основной массе.",
+ str:"Порфировая.", tex:"Массивная, флюидальная.",
+ col:"Светло-серый, серый, розовато-серый.",
+ test:"HCl — нет.",
+ diag:"Серая порфировая порода: вкрапленники белого плагиоклаза, тёмной роговой обманки и мелкие округлые зёрна кварца.",
+ conf:"Андезит (кварца нет, темнее), риолит (светлее, больше санидина, флюидальный).",
+ gen:"Извержения вязкой лавы в островных дугах и на активных окраинах; часто взрывные (Сент-Хеленс, Пинатубо).",
+ occ:"Экструзивные купола, потоки.", vars:"Роговообманковый, биотитовый дацит.",
+ use:"Щебень, облицовка.", loc:"Камчатка, Кавказ, Анды, Сент-Хеленс (США).",
+ extra:"Название — от провинции Дакия (Румыния, Трансильвания)."},
+
+{id:"kv_porfir", n:"Кварцевый порфир", syn:"кварцевый порфир, кварц-полевошпатовый порфир, риолит-порфир", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная палеотипная или гипабиссальная → кислая. Палеотипный аналог риолита.",
+ x:"SiO₂ > 70 %.",
+ comp:"Вкрапленники кварца (округлые, оплавленные) и полевых шпатов в плотной тонкозернистой (фельзитовой) основной массе.",
+ str:"Порфировая с фельзитовой основной массой.", tex:"Массивная, флюидальная.",
+ col:"Розовый, красный, буро-фиолетовый, серый.",
+ test:"HCl — нет. Твёрдый, царапает стекло.",
+ diag:"Плотная розовая или бурая масса с хорошо видными округлыми серыми зёрнами кварца (как капельки стекла) и табличками полевого шпата.",
+ conf:"Ортофир (нет вкрапленников кварца), гранит-порфир (основная масса зернистая), фельзит (нет вкрапленников).",
+ gen:"Древние (палеозойские и старше) риолитовые лавы и субвулканические тела, раскристаллизованные со временем.",
+ occ:"Покровы, дайки, субвулканические тела.", vars:"Кварц-полевошпатовый порфир.",
+ use:"Облицовка, щебень, мельничные жернова.", loc:"Урал, Казахстан, Карелия (Ялонвара), Германия.",
+ extra:"Вкрапленники кварца часто «оплавлены» (с заливами основной массы) — это признак частичного растворения при подъёме магмы."},
+
+{id:"felzit", n:"Фельзит", syn:"фельзит, фельзитовый порфир", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная палеотипная → кислая, без вкрапленников.",
+ x:"SiO₂ > 70 %.",
+ comp:"Тонкозернистый агрегат кварца и полевых шпатов (раскристаллизованное стекло).",
+ str:"Фельзитовая — микрозернистая, афировая (вкрапленников нет).", tex:"Массивная, флюидальная.",
+ col:"Светлый: розовый, кремовый, серый, лиловый.",
+ test:"HCl — нет. Царапает стекло. Излом раковистый, как у кремня.",
+ diag:"Плотная, светлая, однородная, твёрдая, похожа на кремень или яшму, без видимых зёрен.",
+ conf:"Кремень и яшма (осадочные, связаны со слоями, иной цвет), кварцевый порфир (есть вкрапленники), кварцит (сахаровидный, зернистый).",
+ gen:"Раскристаллизация (девитрификация) кислого вулканического стекла в древних лавах.",
+ occ:"Покровы, дайки.", vars:"Фельзит-порфир (с редкими вкрапленниками).", use:"Щебень.",
+ loc:"Урал, Казахстан, Карелия.", extra:"Название — от нем. Feldspat (полевой шпат)."},
+
+{id:"obsidian", n:"Обсидиан", syn:"обсидиан, вулканическое стекло, кислое вулканическое стекло", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная → кислая; вулканическое стекло (слайд: «Обсидиан — кислая эффузивная порода»).",
+ x:"SiO₂ 70–75 %; воды < 1 %.",
+ comp:"Кислое вулканическое стекло; иногда микролиты, сферолиты.",
+ str:"Стекловатая (гиалиновая, аморфная).", tex:"Массивная, флюидальная, сферолитовая («снежинки»).",
+ col:"Чёрный, бурый, красно-коричневый, с золотистым или радужным отливом.",
+ test:"HCl — нет. Твёрдость 5–5,5 (на границе со стеклом). Острые режущие края.",
+ diag:"Блестящее чёрное стекло с яркими раковистыми изломами и острыми как бритва краями; тонкие сколы просвечивают.",
+ conf:"Пехштейн (смоляной матовый блеск, больше воды), базальтовое стекло (тахилит — редкое, тяжелее), шлак (пористый), антрацит и уголь (лёгкие, пачкают).",
+ gen:"Очень быстрое остывание кислой лавы, бедной водой: кристаллы не успевают вырасти. Со временем стекло раскристаллизуется, поэтому древних обсидианов почти нет.",
+ occ:"Потоки и купола кислой лавы, кайма даек.", vars:"Снежный обсидиан (сферолиты кристобалита), радужный, золотистый, «слёзы апачей».",
+ use:"Орудия каменного века (ножи, наконечники), скальпели в микрохирургии, поделки.",
+ loc:"Армения, Камчатка, Липарские острова, Исландия, Мексика.",
+ extra:"Острота края обсидианового скальпеля — несколько нанометров, острее стальной бритвы."},
+
+{id:"pehshtein", n:"Пехштейн", syn:"пехштейн, смоляной камень", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная → кислая; водосодержащее вулканическое стекло.",
+ x:"SiO₂ 65–72 %; воды 4–10 %.",
+ comp:"Кислое стекло с водой, микролиты, вкрапленники полевых шпатов.",
+ str:"Стекловатая, иногда порфировая.", tex:"Массивная.",
+ col:"Чёрный, бурый, зелёный, красный.",
+ test:"HCl — нет. При нагревании вспучивается.",
+ diag:"Стекло со смоляным (жирным, матовым) блеском — как застывшая смола, без яркого стеклянного блеска обсидиана.",
+ conf:"Обсидиан (яркий стеклянный блеск), перлит (распадается на шарики).", gen:"Остывание водосодержащей кислой магмы или гидратация обсидиана.",
+ occ:"Дайки, края потоков и куполов.", vars:"Порфировый пехштейн.", use:"Вспучивается как перлит.",
+ loc:"Шотландия (о. Арран), Саксония (Мейсен), Армения.", extra:"Нем. Pechstein — «смоляной камень»."},
+
+{id:"perlit", n:"Перлит", syn:"перлит, перлитовое стекло", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная → кислая; водосодержащее вулканическое стекло.",
+ x:"SiO₂ 70–75 %; воды 2–6 %.",
+ comp:"Кислое стекло с водой, иногда реликты обсидиана («слёзы апачей»).",
+ str:"Стекловатая.", tex:"Перлитовая: стекло разбито концентрическими трещинами на шарики (как жемчужины).",
+ col:"Светло-серый, голубовато-серый, жемчужный, зеленоватый.",
+ test:"При нагревании до 900–1100 °C вспучивается в 10–20 раз (вспученный перлит). HCl — нет.",
+ diag:"Серое стекло с перламутровым или жемчужным блеском, которое крошится на мелкие округлые «бусинки».",
+ conf:"Обсидиан (тёмный, стеклянный, без шариковой отдельности), пемза (пористая, лёгкая), пехштейн (смоляной блеск).",
+ gen:"Гидратация обсидиана: вода проникает в стекло, и при этом возникают концентрические трещины.",
+ occ:"Потоки и купола кислой лавы.", vars:"Обсидиан-перлит.",
+ use:"Вспученный перлит — лёгкий утеплитель, заполнитель бетонов, агроперлит для растений, фильтры.",
+ loc:"Армения (Арагац), Закарпатье, Забайкалье, Греция (о. Милос).",
+ extra:"Белые шарики в грунте для комнатных растений — это вспученный перлит."},
+
+{id:"pemza", n:"Пемза", syn:"пемза", g:"kisl", f:"e",
+ cls:"Магматическая → эффузивная → кислая (реже средняя); пористое вулканическое стекло (слайд: «Пемза — пористая структура»).",
+ x:"SiO₂ 65–75 %.",
+ comp:"Вулканическое стекло, иногда редкие кристаллы полевого шпата, биотита.",
+ str:"Стекловатая.", tex:"Пористая, губчатая, волокнистая: пузырьки занимают до 80–90 % объёма.",
+ col:"Белый, светло-серый, кремовый, желтоватый.",
+ test:"Плавает в воде! Царапает стекло (шершавая, абразивная). HCl — нет.",
+ diag:"Очень лёгкая светлая губчатая порода с мелкими, часто вытянутыми параллельными порами, на ощупь шершавая; плавает в воде.",
+ conf:"Шлак (тёмный, тонет, поры крупные), туф (обломочный, плотнее), диатомит и трепел (мягкие, пачкают, прилипают к языку).",
+ gen:"Вспенивание вязкой кислой магмы, насыщенной газами, при взрывных извержениях; стекло застывает вокруг пузырей.",
+ occ:"Пирокластические отложения, слои пемзы в туфах, пемзовые плоты на море.", vars:"Кислая, андезитовая пемза.",
+ use:"Абразив (чистка, шлифовка, косметика), лёгкий заполнитель бетона, фильтры.",
+ loc:"Камчатка, Курилы, Липарские острова, Санторини, Кракатау.",
+ extra:"После извержения Кракатау (1883) пемзовые плоты плавали по океану два года."},
+
+/* ===================== ЩЕЛОЧНЫЕ ===================== */
+{id:"nef_sienit", n:"Нефелиновый сиенит", syn:"нефелиновый сиенит, хибинит, миаскит, фойяит, луяврит", g:"shch", f:"i",
+ cls:"Магматическая → интрузивная → средняя, щелочной ряд (агпаитовая).",
+ x:"SiO₂ 52–60 %, Na₂O + K₂O до 15–20 %. Недосыщена кремнезёмом.",
+ comp:"Калиевый полевой шпат (микроклин, ортоклаз) + нефелин; тёмные — биотит, щелочной амфибол, эгирин (слайд: «главные минералы KFsp + нефелин, темноцветные — Bt, Amf, Px»). Кварца нет — он не встречается вместе с нефелином!",
+ str:"Полнокристаллическая, средне-крупнозернистая.", tex:"Массивная, трахитоидная, полосчатая.",
+ col:"Светло-серый, зеленовато-серый, розоватый с тёмными иголками эгирина.",
+ test:"HCl — нефелин разлагается в кислоте (образуется студень кремнезёма). Нефелин мягче полевого шпата (5,5–6).",
+ diag:"Похож на сиенит, но среди полевого шпата есть серые, зеленоватые или розоватые зёрна с жирным блеском и без хорошей спайности — это нефелин; нередко видны зелёные игольчатые эгирины.",
+ conf:"Сиенит (нет нефелина), гранит (есть кварц: стекловатый, без жирного блеска), ийолит (нефелин + пироксен, нет полевого шпата).",
+ gen:"Кристаллизация щелочной магмы, бедной кремнезёмом, в континентальных рифтах и над мантийными плюмами.",
+ occ:"Кольцевые и центральные интрузии, массивы (Хибины ~1300 км²).",
+ vars:"Хибинит (с эвдиалитом), луяврит (трахитоидный), фойяит, миаскит (с биотитом, Ильменские горы), уртит, рисчоррит.",
+ use:"Сырьё для алюминия (нефелин), стекла, керамики; в Хибинах с ними связан апатит (фосфорные удобрения).",
+ loc:"Кольский полуостров: Хибины, Ловозеро; Урал: Ильменские горы (Миасс); Норвегия.",
+ extra:"Хибины — крупнейший в мире щелочной массив и рай для минералогов: там открыто более 100 новых минералов. Уральский миаскит назван по г. Миасс."},
+
+{id:"fonolit", n:"Фонолит", syn:"фонолит, звенящий камень", g:"shch", f:"e",
+ cls:"Магматическая → эффузивная → средняя, щелочной ряд. Эффузивный аналог нефелинового сиенита (по слайду).",
+ x:"SiO₂ 52–60 %, щелочей много.",
+ comp:"Вкрапленники санидина, нефелина, эгирина в основной массе из санидина, нефелина, эгирина.",
+ str:"Порфировая, трахитовая.", tex:"Массивная, плитчатая отдельность.",
+ col:"Зеленовато-серый, серый, бурый.",
+ test:"Пластинки звенят при ударе. HCl — порошок частично разлагается (нефелин).",
+ diag:"Плотная зеленовато-серая порода, раскалывающаяся на тонкие плитки, которые звенят при ударе; жирноватый блеск на изломе.",
+ conf:"Трахит (шершавый, без нефелина), андезит (нет плитчатости), глинистый сланец (мягкий, не звенит).",
+ gen:"Извержения щелочных лав в рифтах и на океанических островах.", occ:"Купола, экструзии, потоки, некки.",
+ vars:"Нефелиновый, лейцитовый фонолит.", use:"Кровельные плиты, сырьё для стекла.",
+ loc:"Чехия, Германия (Кайзерштуль), Канарские острова, Восточная Африка (Килиманджаро), гора Девилс-Тауэр (США).",
+ extra:"Греч. «фоне» — звук: плиточки фонолита звенят, как колокольчики."},
+
+{id:"iyolit", n:"Ийолит-уртит", syn:"ийолит, уртит, мельтейгит, ийолит-уртит", g:"shch", f:"i",
+ cls:"Магматическая → интрузивная → щелочная, без полевого шпата (фоидолит).",
+ x:"SiO₂ 40–45 %.",
+ comp:"Нефелин + клинопироксен (эгирин-авгит): уртит — нефелина > 70 %, ийолит — 30–70 %, мельтейгит — < 30 %; часто апатит, титанит.",
+ str:"Полнокристаллическая, средне-крупнозернистая.", tex:"Массивная, полосчатая.",
+ col:"Пёстрый: серый, зеленовато-серый нефелин и тёмно-зелёный пироксен; уртит — светлый, мельтейгит — тёмный.",
+ test:"Нефелин разлагается в HCl.",
+ diag:"Порода из серого жирноблестящего нефелина и тёмно-зелёных призм пироксена; полевого шпата нет.",
+ conf:"Нефелиновый сиенит (есть полевой шпат), габбро (белый плагиоклаз, а не нефелин).",
+ gen:"Щелочно-ультраосновные интрузии центрального типа (вместе с карбонатитами).", occ:"Кольцевые зоны массивов.",
+ vars:"Уртит, ийолит, мельтейгит.", use:"Апатит-нефелиновые руды (Хибины), сырьё для алюминия.",
+ loc:"Хибины (апатит-нефелиновые месторождения), Ковдор, Иивара (Финляндия) — отсюда «ийолит».",
+ extra:"Уртит назван по горе Луяврурт (Ловозеро). Хибинский апатит содержится в ийолит-уртитовой дуге."},
+
+{id:"karbonatit", n:"Карбонатит", syn:"карбонатит, совит, бефорсит", g:"shch", f:"i",
+ cls:"Магматическая → интрузивная (реже эффузивная) → щелочной ряд; эндогенная карбонатная порода (по слайду).",
+ x:"SiO₂ очень мало; > 50 % карбонатов.",
+ comp:"Кальцит, доломит, анкерит > 50 %; пироксен, амфибол, флогопит, форстерит, апатит, магнетит, титанит, редкометальные минералы — пирохлор, бадделеит, бастнезит, циркон (слайд лекции 4).",
+ str:"Полнокристаллическая, средне-крупнозернистая.", tex:"Массивная, полосчатая.",
+ col:"Белый, серый, кремовый, с тёмными (магнетит, флогопит) и зелёными (апатит) зёрнами.",
+ test:"Вскипает с HCl (кальцитовый — бурно)! Мягкий — царапается ножом.",
+ diag:"Похож на мрамор (вскипает, мягкий), но содержит необычные для мрамора минералы: магнетит, апатит, флогопит, пирохлор; залегает в центре щелочного массива.",
+ conf:"Мрамор (метаморфическая, без магнетита и апатита, связан со слоистыми толщами), известняк (осадочный, с органикой).",
+ gen:"Кристаллизация карбонатного расплава, отделившегося от щелочной силикатной магмы. Единственный действующий карбонатитовый вулкан — Олдоиньо-Ленгаи (Танзания): его лава чёрная, а остывая, белеет.",
+ occ:"Штоки и дайки в центре щелочно-ультраосновных массивов.", vars:"Кальцитовый (совит), доломитовый (бефорсит).",
+ use:"Руды ниобия (пирохлор), редких земель, фосфора (апатит), железа, флогопита.",
+ loc:"Ковдор, Себльявр (Кольский), Томтор (Якутия — редкие земли), Олдоиньо-Ленгаи (Танзания).",
+ extra:"Лава Олдоиньо-Ленгаи — самая холодная (~ 500 °C) и самая жидкая на Земле."},
+
+/* ===================== ЖИЛЬНЫЕ ===================== */
+{id:"pegmatit", n:"Пегматит", syn:"пегматит, гранитный пегматит", g:"zhil", f:"h",
+ cls:"Магматическая → интрузивная жильная порода (по слайду: образуется на завершающей стадии магматической кристаллизации или в верхних частях интрузий).",
+ x:"Обычно кислый (гранитный), бывают сиенитовые и щелочные.",
+ comp:"Калиевый полевой шпат, кварц, мусковит, биотит, плагиоклаз; часто редкие минералы — турмалин, берилл, топаз, сподумен, лепидолит, колумбит, гранат.",
+ str:"Крупно- и гигантозернистая (пегматитовая): кристаллы от нескольких сантиметров до метров.", tex:"Массивная, зональная (кристаллы располагаются зонами от края к центру жилы).",
+ col:"Розовый, белый, серый с крупными пластинами слюды.",
+ test:"HCl — нет.",
+ diag:"Гигантские кристаллы полевого шпата и кварца, крупные пакеты слюды размером с ладонь; часто вкрапленники чёрного турмалина или граната.",
+ conf:"Гранит (зёрна мелкие, равномерные), письменный гранит (особая структура срастания), кварцевая жила (почти один кварц).",
+ gen:"Кристаллизация остаточного расплава, обогащённого водой и летучими (F, B, Li), после основной кристаллизации гранита; низкая вязкость позволяет расти гигантским кристаллам.",
+ occ:"Жилы, линзы, шлиры в гранитах и вмещающих породах.", vars:"Письменный (графический), блоковый, редкометальный, слюдоносный, керамический пегматит; камерные (с занорышами — пустотами с кристаллами).",
+ use:"Керамическое сырьё (полевой шпат), слюда, драгоценные камни (берилл, топаз, турмалин), руды лития, тантала, ниобия.",
+ loc:"Карелия (Чупа — керамические пегматиты, Лоухи — слюда), Урал (Мурзинка — самоцветы), Кольский, Забайкалье, Мадагаскар.",
+ extra:"Самый крупный кристалл — берилл длиной 18 м из пегматита Мадагаскара. Знаменитые «Уральские самоцветы» — из пегматитов."},
+
+{id:"pism_granit", n:"Письменный гранит", syn:"письменный гранит, графический пегматит, еврейский камень", g:"zhil", f:"h",
+ cls:"Магматическая → жильная → кислая; разновидность пегматита с графической структурой.",
+ x:"SiO₂ ≈ 72–75 %.",
+ comp:"Микроклин (калиевый полевой шпат) ~ 70 % + кварц ~ 30 %, закономерно проросшие друг в друга.",
+ str:"Графическая (письменная): клиновидные и угловатые вростки кварца в крупных кристаллах полевого шпата, ориентированные одинаково.", tex:"Массивная.",
+ col:"Розовый, кремовый, светло-серый с серыми «буквами» кварца.",
+ test:"HCl — нет.",
+ diag:"На светлом поле полевого шпата — одинаково ориентированные серые угловатые значки кварца, похожие на древнееврейские или клинописные буквы.",
+ conf:"Обычный пегматит (нет закономерных вростков), гранит.",
+ gen:"Одновременная кристаллизация кварца и полевого шпата из эвтектического расплава в пегматитах.",
+ occ:"Зоны в пегматитовых жилах.", vars:"Мелко- и крупнописьменный.", use:"Поделки, керамическое сырьё.",
+ loc:"Карелия, Урал (Ильменские горы), Кольский полуостров.",
+ extra:"Слайд лекции 4 о пегматите показывает именно такой образец. Старое название — «еврейский камень»."},
+
+{id:"aplit", n:"Аплит", syn:"аплит", g:"zhil", f:"h",
+ cls:"Магматическая → жильная → кислая (лейкократовая).",
+ x:"SiO₂ 72–77 %.",
+ comp:"Кварц + калиевый полевой шпат + кислый плагиоклаз; тёмных почти нет (< 5 %).",
+ str:"Мелкозернистая, равномернозернистая, сахаровидная (аплитовая).", tex:"Массивная.",
+ col:"Белый, светло-розовый, кремовый.",
+ test:"HCl — нет.",
+ diag:"Светлая мелкозернистая сахаровидная порода почти без тёмных минералов, обычно тонкими жилами (сантиметры) в граните.",
+ conf:"Кварцит (метаморфический, почти один кварц), мрамор (вскипает, мягкий), гранит (крупнее, есть биотит).",
+ gen:"Кристаллизация остаточного, обеднённого летучими расплава в трещинах остывающего гранитного массива.",
+ occ:"Тонкие жилы и дайки в гранитах и рядом с ними; часто вместе с пегматитами.", vars:"Гранит-аплит, аплит-пегматит.",
+ use:"Керамическое сырьё.", loc:"Карелия, Урал, повсюду в гранитных массивах.",
+ extra:"Аплит и пегматит — «братья»: один из бедного летучими расплава (мелкие зёрна), другой из богатого (гигантские)."},
+
+{id:"lamprofir", n:"Лампрофир", syn:"лампрофир, минетта, керсантит, вогезит, спессартит", g:"zhil", f:"h",
+ cls:"Магматическая → жильная → средняя-основная, повышенной щёлочности (меланократовая жильная порода).",
+ x:"SiO₂ 45–55 %, много K₂O, H₂O.",
+ comp:"Вкрапленники только тёмных минералов — биотита (флогопита), роговой обманки, пироксена — в основной массе из полевых шпатов.",
+ str:"Порфировая (лампрофировая): вкрапленники — только тёмноцветные.", tex:"Массивная.",
+ col:"Тёмно-серый, бурый, чёрный с блёстками слюды.",
+ test:"HCl — может вскипать (вторичный кальцит).",
+ diag:"Тёмная мелкозернистая порода из даек с многочисленными блестящими чешуйками биотита или иголками роговой обманки.",
+ conf:"Диабаз (нет вкрапленников слюды), андезит (вкрапленники плагиоклаза).",
+ gen:"Небольшие порции богатой летучими мантийной магмы, внедрившиеся в трещины.", occ:"Дайки, жилы.",
+ vars:"Минетта (биотит + КПШ), керсантит (биотит + плагиоклаз), вогезит (амфибол + КПШ), спессартит (амфибол + плагиоклаз).",
+ use:"Иногда алмазоносны (лампроиты — родственные породы, Аргайл, Австралия).", loc:"Карелия, Кольский, Урал, Вогезы (Франция).",
+ extra:"Греч. «лампрос» — блестящий: из-за блестящих слюдяных вкрапленников."},
+
+/* ===================== ПИРОКЛАСТИЧЕСКИЕ ===================== */
+{id:"pepel", n:"Вулканический пепел", syn:"вулканический пепел, пепел, вулканический песок, тефра", g:"piro", f:"p",
+ cls:"Магматическая (вулканогенно-обломочная) → пирокластическая → рыхлая тефра (слайд: «тефра — рыхлый пирокластический материал»).",
+ x:"Любой: чаще андезитовый, дацитовый, риолитовый.",
+ comp:"Обломки вулканического стекла, кристаллов (плагиоклаз, пироксен, кварц) и пород. Пепел — частицы < 2 мм (пылеватые), вулканический песок — песчаной размерности.",
+ str:"Пепловая (витрокластическая, кристаллокластическая).", tex:"Рыхлая, слоистая.",
+ col:"Серый, белый, чёрный, бурый.",
+ test:"HCl — нет. В лупу — острые осколки стекла.",
+ diag:"Рыхлый, тонкий как мука или песок, серый материал; в лупу видны острые угловатые осколки стекла с изогнутыми краями (стенки лопнувших пузырей).",
+ conf:"Лёсс и алеврит (окатанные зёрна, кварц), песок (окатанные зёрна, нет стекла), зола (лёгкая, органическая).",
+ gen:"Взрывное дробление магмы при извержении; ветер разносит пепел на сотни и тысячи километров.",
+ occ:"Покровы, прослои в осадочных толщах, пепловые горизонты (маркеры для датировки).", vars:"Тонкий пепел, грубый пепел (вулканический песок).",
+ use:"Добавка в цемент (пуццоланы), абразивы, удобрение (вулканические почвы плодородны).",
+ loc:"Камчатка, Курилы, Исландия, Везувий.",
+ extra:"Пепел извержения Эйяфьядлайёкюдля (Исландия, 2010) на неделю остановил авиацию Европы. Римский бетон держится 2000 лет благодаря вулканическому пеплу (пуццолане)."},
+
+{id:"lapilli", n:"Лапилли", syn:"лапилли, лапиллиевый туф", g:"piro", f:"p",
+ cls:"Магматическая → пирокластическая → тефра среднего размера.",
+ x:"Любой.", comp:"Обломки застывшей лавы, пемзы, шлака, кристаллов размером 2–64 мм (по слайду — «камушки»).",
+ str:"Лапиллиевая (обломочная).", tex:"Рыхлая или слабо сцементированная.",
+ col:"Чёрный, красный, серый, белый.",
+ test:"HCl — нет.",
+ diag:"Скопление угловатых или округлых камушков размером с горошину — грецкий орех, часто пористых (шлак, пемза).",
+ conf:"Гравий (окатанные обломки разных пород), шлак (крупные куски).",
+ gen:"Выброс лавы при извержении; капли застывают в воздухе. Аккреционные лапилли — пепел, налипший на капли воды.",
+ occ:"Шлаковые конусы, пирокластические покровы.", vars:"Шлаковые, пемзовые, аккреционные лапилли, «слёзы Пеле» (капли стекла).",
+ use:"Дренаж, ландшафтный дизайн, лёгкий заполнитель.", loc:"Камчатка, Курилы, Этна, Гавайи.",
+ extra:"Лат. lapillus — «камешек»."},
+
+{id:"bomba", n:"Вулканическая бомба", syn:"вулканическая бомба, бомба", g:"piro", f:"p",
+ cls:"Магматическая → пирокластическая → крупный обломок (> 64 мм).",
+ x:"Обычно базальтовый, андезитовый.",
+ comp:"Застывший сгусток лавы; внутри часто пористый, снаружи — стекловатая корка.",
+ str:"Стекловатая корка, внутри — пористая, афанитовая.", tex:"Пористая внутри, корка с трещинами.",
+ col:"Чёрный, бурый, красноватый.",
+ test:"HCl — нет.",
+ diag:"Обтекаемый (веретеновидный, грушевидный, лентовидный) кусок лавы с закрученными «хвостами» и коркой; «хлебная корка» — растрескавшаяся поверхность.",
+ conf:"Галька и валун (окатанные водой, нет корки и хвостов), конкреции (осадочные, слоистые).",
+ gen:"Сгустки жидкой лавы, выброшенные вулканом и застывшие в полёте; вращение даёт обтекаемую форму (слайд: бомбы достигают нескольких метров).",
+ occ:"Вокруг кратеров, на склонах шлаковых конусов.", vars:"Веретеновидная, ленточная, грушевидная, типа «хлебной корки», «коровья лепёшка».",
+ use:"Музейные образцы.", loc:"Камчатка (Толбачик), Курилы, Этна, Стромболи.",
+ extra:"Бомба «хлебная корка» трескается, потому что газы внутри продолжают расширяться, когда корка уже застыла."},
+
+{id:"tuf", n:"Вулканический туф", syn:"туф, вулканический туф, пепловый туф, туфобрекчия", g:"piro", f:"p",
+ cls:"Магматическая → пирокластическая → сцементированная (слайд: «вулканический туф = сцементированный тефроидный материал»).",
+ x:"Любой: базальтовый, андезитовый, дацитовый, риолитовый.",
+ comp:"Обломки стекла, пемзы, кристаллов и пород, сцементированные тонким пеплом.",
+ str:"Пирокластическая: пепловая, псаммитовая, лапиллиевая.", tex:"Слоистая или массивная, пористая.",
+ col:"Разнообразный: белый, розовый, жёлтый, сиреневый, зелёный, красный.",
+ test:"HCl — обычно нет. Лёгкий, режется ножом (мягкий), прилипает к языку.",
+ diag:"Лёгкая пористая порода с угловатыми обломками разного цвета (пемза, стекло, кристаллы) в тонком цементе; шершавая, легко пилится.",
+ conf:"Песчаник (окатанные зёрна кварца), игнимбрит (сплющенные стекловатые линзы — «фьямме»), пемза (однородная губка), известковый туф/травертин (вскипает).",
+ gen:"Отложение пеплопадов, пирокластических потоков на суше или в воде с последующей цементацией (диагенезом).",
+ occ:"Слои, покровы, вулканогенно-осадочные толщи.", vars:"Пепловый, кристаллокластический, витрокластический, литокластический туф; туффит (с осадочной примесью), туфобрекчия.",
+ use:"Стеновой и облицовочный камень (Ереван — «розовый город» из артикского туфа), лёгкий заполнитель.",
+ loc:"Армения (Артик — розовый туф), Каппадокия (Турция), Камчатка, Неаполь.",
+ extra:"В Каппадокии в туфе высечены целые подземные города и церкви — он мягкий в карьере и твердеет на воздухе."},
+
+{id:"ignimbrit", n:"Игнимбрит", syn:"игнимбрит, спёкшийся туф", g:"piro", f:"p",
+ cls:"Магматическая → пирокластическая → спёкшаяся (переходная от туфа к лаве).",
+ x:"Обычно кислый (риолитовый, дацитовый).",
+ comp:"Стекло, пемза, кристаллы, обломки пород, спёкшиеся при высокой температуре.",
+ str:"Эвтакситовая: сплющенные тёмные стекловатые линзочки (фьямме — «язычки пламени»).", tex:"Полосчатая, флюидальная (эвтакситовая), плотная.",
+ col:"Розовый, бурый, серый, чёрный.",
+ test:"HCl — нет. Плотный, прочный.",
+ diag:"Плотная порода, похожая на лаву, с многочисленными тёмными сплющенными линзочками стекла (фьямме), вытянутыми в одном направлении, и обломками.",
+ conf:"Туф (рыхлее, обломки не сплющены), риолит (нет обломков и фьямме), флюидальная лава.",
+ gen:"Отложение раскалённых (600–900 °C) пирокластических потоков (палящих туч); горячие обломки спекаются под собственным весом.",
+ occ:"Мощные покровы, заполнения кальдер.", vars:"Сварные туфы, спёкшиеся туфы.", use:"Облицовочный камень (армянский «туф» частично игнимбрит).",
+ loc:"Армения, Камчатка (долина Гейзеров), Йеллоустон, Новая Зеландия (Таупо).",
+ extra:"Лат. ignis «огонь» + imber «ливень»: «огненный ливень»."},
+
+{id:"vulk_brekchiya", n:"Вулканическая брекчия", syn:"вулканическая брекчия, агломерат, туфобрекчия, лавобрекчия", g:"piro", f:"p",
+ cls:"Магматическая → пирокластическая → грубообломочная.",
+ x:"Любой.",
+ comp:"Угловатые обломки лав и пирокластики > 64 мм (глыбы, бомбы), сцементированные пеплом или лавой.",
+ str:"Брекчиевая (агломератовая).", tex:"Беспорядочная, массивная.",
+ col:"Пёстрый: обломки разного цвета (чёрные, красные, серые).",
+ test:"HCl — нет.",
+ diag:"Крупные угловатые обломки вулканических пород (часто пористых) в мелкой вулканической массе; все обломки — вулканические.",
+ conf:"Осадочная брекчия (обломки любых пород, цемент карбонатный или глинистый), тектоническая брекчия (обломки одной породы, перетёртая масса, зеркала скольжения), конгломерат (обломки окатанные).",
+ gen:"Накопление глыб вблизи жерла при взрывах, обрушение кровли лавовых потоков (лавобрекчия), раздробление в жерле.",
+ occ:"Жерловые фации, склоны вулканов.", vars:"Агломерат (с бомбами), лавобрекчия, туфобрекчия, эруптивная брекчия.",
+ use:"Облицовка, щебень.", loc:"Камчатка, Курилы, Кавказ, Урал (древние вулканы).",
+ extra:"По слайду лекции о динамометаморфизме: «Как отличить тектоническую брекчию от осадочной и вулканической?» — по составу обломков и цементу."}
+];
+
+const P={"dunit": [{"f": "magm/dunit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Peridotite_(Dunite)_8.jpg"}, {"f": "magm/dunit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Peridotite_(Dunite)_4.jpg"}, {"f": "magm/dunit_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Peridotite_(Dunite)_12.jpg"}], "peridotit": [{"f": "magm/peridotit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Peridotite_(Baja_California,_Mexico)_2.jpg"}, {"f": "magm/peridotit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Peridotite_(Baja_California,_Mexico)_6.jpg"}], "piroksenit": [{"f": "magm/piroksenit_0.jpg", "a": "Nessa Eull", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Pyroxenite_(GeoDIL_number_-_464).jpg"}, {"f": "magm/piroksenit_1.jpg", "a": "Courtesy NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pyroxenite-harzburgite.jpg"}, {"f": "magm/piroksenit_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pyroxenite_(Stillwater_Complex,_Neoarchean,_2.71_Ga;_Beartooth_Mountains,_Montana,_USA)_(16762707716).jpg"}], "gornblendit": [{"f": "magm/gornblendit_0.jpg", "a": "Piotr Sosnowski", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Horblnendyt_apatytowy_1.jpg"}, {"f": "magm/gornblendit_1.jpg", "a": "Khruner", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Rocks_-_Hornblendite.JPG"}, {"f": "magm/gornblendit_2.jpg", "a": "Kevin M. Gill", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Hornblendite,_Western_San_Gabriel_Mountains_(55651371939).jpg"}], "kimberlit": [{"f": "magm/kimberlit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Kimberlite_(Morin_Kimberlite_Pipe,_T%C3%A9miscamingue_Kimberlite_Field;_gravel_pit_near_Lac_des_Quinze,_T%C3%A9miscamingue_County,_Quebec,_Canada)_3.jpg"}, {"f": "magm/kimberlit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Kimberlite_(Morin_Kimberlite_Pipe,_T%C3%A9miscamingue_Kimberlite_Field;_gravel_pit_near_Lac_des_Quinze,_T%C3%A9miscamingue_County,_Quebec,_Canada)_1.jpg"}, {"f": "magm/kimberlit_2.jpg", "a": "Woudloper", "l": "CC BY-SA 1.0", "u": "https://commons.wikimedia.org/wiki/File:Kimberlite_picture.jpg"}], "pikrit": [{"f": "magm/pikrit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Lunaite_(lunar_picrite)_(Northwest_Africa_6950_Meteorite)_2_(17381788402).jpg"}], "komatiit": [{"f": "magm/komatiit_0.jpg", "a": "A.R. Brenner, R.R. Fu, A.J. Brown, E.B. Hodgin, D.T. Flannery & M.D. Schmitz", "l": "CC BY 4.0", "u": "https://commons.wikimedia.org/wiki/File:Oriented-spinifex_komatiite_flowtop,_North_Star_Basalt.jpg"}, {"f": "magm/komatiit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Spinifex_komatiite_sill_in_cumulate_komatiite_lava_flow_(Upper_Komatiitic_Unit,_Kidd-Munro_Assemblage,_Neoarchean,_2.711-2.717_Ga;_Pyke_Hill,_near_the_Potter_Mine,_east_of_Timmins,_Ontario,_Canada)_14_(32898418637).jpg"}, {"f": "magm/komatiit_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Spinifex_komatiite_sills_in_cumulate_komatiite_lava_flow_(Upper_Komatiitic_Unit,_Kidd-Munro_Assemblage,_Neoarchean,_2.711-2.717_Ga;_Pyke_Hill,_near_the_Potter_Mine,_east_of_Timmins,_Ontario,_Canada)_8_(47790296322).jpg"}], "gabbro": [{"f": "magm/gabbro_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Gabbro_(Duluth_Complex,_Mesoproterozoic,_1099_Ma;_Rt._1_roadcut_between_Heart_Lake_%26_Little_Spring_Lake,_Minnesota,_USA)_5.jpg"}, {"f": "magm/gabbro_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Hornblende_gabbro_(Salem_Neck,_Massachusetts,_USA)_2.jpg"}, {"f": "magm/gabbro_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Hornblende_gabbro_(Salem_Neck,_Massachusetts,_USA)_1.jpg"}], "norit": [{"f": "magm/norit_0.jpg", "a": "Courtesy NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Norite_1.jpg"}, {"f": "magm/norit_1.jpg", "a": "Reiner Flassig", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Impala_(Naturstein).jpg"}, {"f": "magm/norit_2.jpg", "a": "Darla Sondrol", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Norite_(GeoDIL_number_-_93).jpg"}], "troktolit": [{"f": "magm/troktolit_0.jpg", "a": "NASA/Johnson Space Center photograph S73-19456.", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Troctolite76535.jpg"}, {"f": "magm/troktolit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Troctolite_(Laramie_Anorthosite_Complex,_Mesoproterozoic;_Sybille_Pit,_Laramie_Range,_Wyoming,_USA)_1.jpg"}], "anortozit": [{"f": "magm/anortozit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Marcy_Anorthosite_(Mesoproterozoic,_1.16_Ga;_Route_3_roadcut_southwest_of_Saranac_Lake,_New_York_State,_USA)_60.jpg"}, {"f": "magm/anortozit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Anorthosite_(Precambrian)_-_inclusion_in_Beaver_River_Diabase_(Beaver_Bay_Complex,_Mesoproterozoic,_1096_Ma)_(Split_Rock_Lighthouse,_Minnesota,_USA)_2.jpg"}], "labradorit": [{"f": "magm/labradorit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Anorthosite_with_labradorite_(Wiborg_Batholith,_1633_Ma;_Kymi_Province,_Finland)_6.jpg"}, {"f": "magm/labradorit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Anorthosite_with_labradorite_(Wiborg_Batholith,_1633_Ma;_Kymi_Province,_Finland)_8.jpg"}], "gabbro_diabaz": [{"f": "magm/gabbro_diabaz_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Diabase_dike_(ophitic_olivine_tholeiite)_(anorthosite_series,_Duluth_Complex,_Mesoproterozoic,_1099_Ma;_Merritt_Creek_West_Skyline_Parkway_roadcut,_Duluth,_Minnesota,_USA)_1.jpg"}], "diabaz": [{"f": "magm/diabaz_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Diabase_(Somerville,_Massachusetts,_USA)_2.jpg"}, {"f": "magm/diabaz_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Diabase_(Somerville,_Massachusetts,_USA)_4.jpg"}, {"f": "magm/diabaz_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Diabase_(Somerville,_Massachusetts,_USA)_3.jpg"}], "bazalt": [{"f": "magm/bazalt_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Quartz_basalt_(Fantastic_Lava_Beds,_upper_Holocene;_Cinder_Cone,_Lassen_County,_California,_USA)_(39806259280).jpg"}, {"f": "magm/bazalt_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pahoehoe_basalt_lava_(Peru)_(35879768356).jpg"}], "bazalt_mindal": [{"f": "magm/bazalt_mindal_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Amygdaloidal_basalt_6.jpg"}, {"f": "magm/bazalt_mindal_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Amygdaloidal_basalt_2.jpg"}, {"f": "magm/bazalt_mindal_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Amygdaloidal_basalt_5.jpg"}], "shlak": [{"f": "magm/shlak_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Scoria_(Pacaya_Volcano,_Guatemala)_2.jpg"}, {"f": "magm/shlak_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Scoria_(Pacaya_Volcano,_Guatemala)_3.jpg"}], "diorit": [{"f": "magm/diorit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Diorite_(Salem_Gabbro-Diorite,_Middle_Ordovician,_460_Ma;_Salem,_Essex_County,_Massachusetts,_USA)_1.jpg"}, {"f": "magm/diorit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Diorite_(Salem_Gabbro-Diorite,_Middle_Ordovician,_460_Ma;_Salem,_Essex_County,_Massachusetts,_USA)_2.jpg"}], "kv_diorit": [{"f": "magm/kv_diorit_0.jpg", "a": "USGS", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Kuartzo_diorita.jpg"}], "andezit": [{"f": "magm/andezit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:%22Imperial_Porphyry%22_-_porphyritic_metadacite_to_porphyritic_meta-andesite_(Dokhan_Volcanics,_Neoproterozoic,_~593-602_Ma;_Mons_Porphyrites,_Red_Sea_Mountains,_Egypt)_2_(30040632451).jpg"}, {"f": "magm/andezit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Andesite_(Larch_Mountain_Andesite,_Lower_Pleistocene,_1.43_Ma;_Larch_Mountain_Shield_Volcano,_Boring_Volcanic_Field,_Oregon,_USA)_1.jpg"}, {"f": "magm/andezit_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Porphyritic_andesite_(Boulder_County,_Colorado,_USA).jpg"}], "porfirit": [{"f": "magm/porfirit_0.jpg", "a": "akhenatenator", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Day_11_-_Andesite_Porphyry_Stone_Bowl_(8175061796).jpg"}], "sienit": [{"f": "magm/sienit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Porphyritic_syenite_(Wausau_Syenite_Complex,_Mesoproterozoic;_Wausau,_Wisconsin,_USA)_2_-_52188157706.jpg"}, {"f": "magm/sienit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Syenite_(Golden_Cycle_Mine,_near_Victor,_Colorado,_USA)_1.jpg"}], "monzonit": [{"f": "magm/monzonit_0.jpg", "a": "Courtesy NASA/JPL-Caltech", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Monzonite.jpg"}, {"f": "magm/monzonit_1.jpg", "a": "B.W. Hallett, V. F. Paskevich, L.J. Poppe, S.G. Brand, and D.S. Blackwood", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Quartz_monzonite_36mw1037.jpg"}], "trahit": [{"f": "magm/trahit_0.jpg", "a": "Khruner", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Rock_samples_-_Trachyte.JPG"}, {"f": "magm/trahit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Vesicular_porphyritic_trachyte_(Magadi_Trachyte_(Plateau_Trachyte),_Pleistocene,_700_ka_to_1.4_Ma;_northern_end_of_Lake_Magadi,_Kenya_Rift_segment_of_the_East_African_Rift_Valley).jpg"}], "ortofir": [{"f": "magm/ortofir_0.jpg", "a": "Mike Davis", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Trachyte_porphyry_(GeoDIL_number_-_378).jpg"}], "granit": [{"f": "magm/granit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Cartier_Granite_(Neoarchean;_2.642_Ga;_Windy_Lake_Northwest_roadcut,_Sudbury_Impact_Structure,_Ontario,_Canada)_3_(40769125713).jpg"}, {"f": "magm/granit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Molybdenite_in_quartz-rich_pegmatitic_granite_(Abitibi_Greenstone_Belt,_Precambrian;_Moly_Hill_Mine,_Quebec,_Canada)_2_(19236032102).jpg"}], "granit_rapakivi": [{"f": "magm/granit_rapakivi_0.jpg", "a": "Kevinzim from (optional)", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Rapakivi_granite.jpg"}, {"f": "magm/granit_rapakivi_1.jpg", "a": "Lysippos", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Rapakivi_brown.jpg"}, {"f": "magm/granit_rapakivi_2.jpg", "a": "Pavlov", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Rapakivi_Granite_in_Monrepos.jpg"}], "plagiogranit": [{"f": "magm/plagiogranit_0.jpg", "a": "Chingo Meaopim", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:HKU_%E9%A6%99%E6%B8%AF%E5%A4%A7%E5%AD%B8_Stephen_Hui_Geological_Museum_%E8%A8%B1%E5%A3%AB%E8%8A%AC%E5%9C%B0%E8%B3%AA%E5%8D%9A%E7%89%A9%E9%A4%A8_the_oldest_rocks_from_China_TTG_Migmatite_Taishan_complex_n_old_trondhjemitic_gneiss_Baijiafen_Anshan_Oct_2016_Lnv.jpg"}], "granodiorit": [{"f": "magm/granodiorit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Granodiorite_(Giant_Forest_Granodiorite,_mid-Cretaceous,_97-102_Ma;_Moro_Rock,_Sequoia_National_Park,_California,_USA)_2_(16799561295).jpg"}, {"f": "magm/granodiorit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Granodiorite_(Giant_Forest_Granodiorite,_mid-Cretaceous,_97-102_Ma;_Moro_Rock,_Sequoia_National_Park,_California,_USA)_1_(16773715466).jpg"}], "granit_porfir": [{"f": "magm/granit_porfir_0.jpg", "a": "Gunnar Ries Amphibol", "l": "CC BY-SA 2.5", "u": "https://commons.wikimedia.org/wiki/File:S%C3%A4rna-Porphyr_P1000115.JPG"}], "riolit": [{"f": "magm/riolit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Garnet_in_rhyolite_(Garnet_Hill_Rhyolite,_Late_Eocene,_36-37_Ma;_Garnet_Hill,_White_Pine_County,_Nevada,_USA).jpg"}, {"f": "magm/riolit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Garnet_Hill_Rhyolite_(Late_Eocene,_36-37_Ma;_Garnet_Hill,_White_Pine_County,_Nevada,_USA).jpg"}], "dacit": [{"f": "magm/dacit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Dacite_(Tertiary;_Mt._General,_San_Bernardino_County,_California,_USA)_15.jpg"}, {"f": "magm/dacit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Dacite_(Tertiary;_Mt._General,_San_Bernardino_County,_California,_USA)_9.jpg"}], "kv_porfir": [{"f": "magm/kv_porfir_0.jpg", "a": "Mikenorton", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Qtz_porphyry.JPG"}], "felzit": [{"f": "magm/felzit_0.jpg", "a": "Aram Dulyan (User:Aramgutang)", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Pyrolusite_dendritic_on_felsite.jpg"}], "obsidian": [{"f": "magm/obsidian_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Obsidian_8.jpg"}, {"f": "magm/obsidian_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Obsidian_3.jpg"}], "pehshtein": [{"f": "magm/pehshtein_0.jpg", "a": "Lysippos", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Pitchstone_saxony.jpg"}], "perlit": [{"f": "magm/perlit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Perlite_(Fish_Springs_Perlite_Deposit,_Pleistocene;_American_Perlite_Mine,_Inyo_County,_California,_USA)_6.jpg"}, {"f": "magm/perlit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Perlite_(Fish_Springs_Perlite_Deposit,_Pleistocene;_American_Perlite_Mine,_Inyo_County,_California,_USA)_5.jpg"}], "pemza": [{"f": "magm/pemza_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pumice_1.jpg"}, {"f": "magm/pemza_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pumice_2.jpg"}, {"f": "magm/pemza_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pumice_3.jpg"}], "nef_sienit": [{"f": "magm/nef_sienit_0.jpg", "a": "Jstuby", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Nepheline_syenite_NJ.jpg"}, {"f": "magm/nef_sienit_1.jpg", "a": "Amotoki", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:01A_NephelineSyenite_Tangua.jpg"}], "fonolit": [{"f": "magm/fonolit_0.jpg", "a": "No machine-readable author provided. Siim assumed (based on copyright claims).", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Aegirine-phonolite2-2005.jpg"}, {"f": "magm/fonolit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Phonolite_(Early_Eocene,_50-54_Ma;_roadcut_along_Beaver_Creek_Road,_Bearpaw_Mountains,_Montana,_USA)_3_(49057868878).jpg"}], "iyolit": [{"f": "magm/iyolit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Ijolite_(Oka_Carbonatite_Complex,_Early_Cretaceous,_124-125_Ma;_Oka_Niobium_Mine,_Quebec,_Canada)_(14822252052).jpg"}, {"f": "magm/iyolit_1.jpg", "a": "Darla Sondrol", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Ijolite_(GeoDIL_number_-_30).jpg"}], "karbonatit": [{"f": "magm/karbonatit_0.jpg", "a": "Eurico Zimbres  Zimbres", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Carbonatite.jpg"}, {"f": "magm/karbonatit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Carbonatite_(Dreamers_Hope_Carbonatite,_Early_Cambrian,_~524_Ma;_Road_Gulch,_Wet_Mountains,_Colorado,_USA).jpg"}], "pegmatit": [{"f": "magm/pegmatit_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Uraninite_in_pegmatite_(Ingelsbo_Pegmatite;_Ingelsbo,_Sweden)_1_(26901187545).jpg"}, {"f": "magm/pegmatit_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Lithia_pegmatite_with_rubellite_tourmaline_in_lepidolite_mica_matrix,_Pala_CA.jpg"}, {"f": "magm/pegmatit_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Pegmatitic_granite_(White_Cap_Pegmatite,_Paleoproterozoic,_~1.7_Ga;_White_Cap_Mine,_east_of_Keystone,_Black_Hills,_South_Dakota,_USA)_8_(23245119364).jpg"}], "pism_granit": [{"f": "magm/pism_granit_0.jpg", "a": "Jstuby", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Graphic_granite_White_Elephant_pegmatite_section.jpg"}, {"f": "magm/pism_granit_1.jpg", "a": "Jstuby", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Graphic_granite_White_Elephant_pegmatite_side.jpg"}, {"f": "magm/pism_granit_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Star_Beach_Granite_(graphic_granite)_(Brazil)_1_(43488386680).jpg"}], "aplit": [{"f": "magm/aplit_0.jpg", "a": "NASA - JPL/Rock Library", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:Aplite_Sample.jpg"}, {"f": "magm/aplit_1.jpg", "a": "Lysippos", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Aplite_%C5%A1vihov.jpg"}], "lamprofir": [{"f": "magm/lamprofir_0.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Lamprophyre_with_xenolith_(Dubreuilville_Dike,_Archean;_Route_17_roadcut_southeast_of_Princess_Lake_%26_north_of_Wawa,_Ontario,_Canada)_26.jpg"}], "pepel": [{"f": "magm/pepel_0.jpg", "a": "Andoni Alvarez, Smithsonian Institution", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Volcanic_Ash_from_Montserrat_-_Smithsonian_Rock_Sample_NMNH-EO_045900.jpg"}, {"f": "magm/pepel_1.jpg", "a": "Andoni Alvarez, Smithsonian Institution", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Volcanic_Ash_from_Montserrat_2_-_Smithsonian_Rock_Sample_NMNH-EO_045901.jpg"}, {"f": "magm/pepel_2.jpg", "a": "Andoni Alvarez, Smithsonian Institution", "l": "CC0", "u": "https://commons.wikimedia.org/wiki/File:Volcanic_Ash_from_Montserrat_1_-_Smithsonian_Rock_Sample_NMNH-EO_045901.jpg"}], "lapilli": [{"f": "magm/lapilli_0.jpg", "a": "GerritR", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Lapilli_am_Puy_de_Lassolas,_Auvergne.jpg"}, {"f": "magm/lapilli_1.jpg", "a": "", "l": "Public domain", "u": "https://commons.wikimedia.org/wiki/File:PuuPuaiLapilli_large.jpg"}, {"f": "magm/lapilli_2.jpg", "a": "Anne Burgess", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Accretionary_Lapilli_-_geograph.org.uk_-_831917.jpg"}], "bomba": [{"f": "magm/bomba_0.jpg", "a": "Ji-Elle", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Etna-Bombe_volcanique_en_fuseau_(2).jpg"}, {"f": "magm/bomba_1.jpg", "a": "Tigerente", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Vulcanic_bomb_Cumbre_Vieja_La_Palma_20080606a.jpg"}, {"f": "magm/bomba_2.jpg", "a": "Ken Lund from Reno, Nevada, USA", "l": "CC BY-SA 2.0", "u": "https://commons.wikimedia.org/wiki/File:Volcanic_Bomb,_Thomas_A._Jaggar_Museum,_Hawai%CA%BBi_Volcanoes_National_Park,_Hawaii_(4528740683).jpg"}], "tuf": [{"f": "magm/tuf_0.jpg", "a": "James St. John (https://www.flickr.com/people/jsjgeology/", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Lamproitic_Volcanic_Tuff_from_Arkansas.jpg"}, {"f": "magm/tuf_1.jpg", "a": "James St. John (https://www.flickr.com/people/jsjgeology/)", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Volcanic_Tuff_of_Green_River_Formation_in_Wyoming.jpg"}, {"f": "magm/tuf_2.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:%22Liesegang_banding%22_developed_in_a_volcanic_tuff_(8.6_cm_across).jpg"}], "ignimbrit": [{"f": "magm/ignimbrit_0.jpg", "a": "No machine-readable author provided. Siim assumed (based on copyright claims).", "l": "CC BY-SA 3.0", "u": "https://commons.wikimedia.org/wiki/File:Ignimbrite.jpg"}, {"f": "magm/ignimbrit_1.jpg", "a": "Beatrice Murch from Buenos  Aires, Argentina", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Museo_de_La_Plata_-_Ignimbrita.jpg"}], "vulk_brekchiya": [{"f": "magm/vulk_brekchiya_0.jpg", "a": "Hollismack", "l": "CC BY-SA 4.0", "u": "https://commons.wikimedia.org/wiki/File:Dallasite_with_Hammer.jpg"}, {"f": "magm/vulk_brekchiya_1.jpg", "a": "James St. John", "l": "CC BY 2.0", "u": "https://commons.wikimedia.org/wiki/File:Volcanic_breccia.jpg"}]};
+const ORAL=["класс (интрузивная / эффузивная)","химизм: SiO₂, ряд","минеральный состав","структура","текстура","как узнать, пробы","с чем спутать","образование","формы залегания","аналог, разновидности, применение, где"];
+const KEY=[
+ ["Порода — обломки, пепел, губка или стекло?",[
+   ["рыхлый тонкий материал из осколков стекла",["pepel"]],["камушки 2–64 мм",["lapilli"]],["обтекаемый сгусток лавы с коркой",["bomba"]],
+   ["сцементированные вулканические обломки, лёгкая, режется ножом",["tuf"]],["плотная, со сплющенными тёмными линзочками стекла",["ignimbrit"]],["крупные угловатые вулканические обломки",["vulk_brekchiya"]],
+   ["чёрное блестящее стекло, острые края",["obsidian"]],["стекло со смоляным блеском",["pehshtein"]],["серое стекло, рассыпается на шарики",["perlit"]],
+   ["светлая губка, плавает в воде",["pemza"]],["тёмная (красная) губка, тонет",["shlak"]]]],
+ ["Зёрен не видно или видны только отдельные вкрапленники (эффузивная)?",[
+   ["чёрная, тяжёлая, иногда с оливином и пустотами",["bazalt"]],["пустоты заполнены белым, зелёным",["bazalt_mindal"]],["зеленовато-чёрная, плотная, в лупу — палочки плагиоклаза",["diabaz"]],
+   ["много зелёных зёрен оливина",["pikrit"]],["решётка длинных игл (спинифекс)",["komatiit"]],
+   ["серая, вкрапленники плагиоклаза и роговой обманки",["andezit"]],["то же, но зеленоватая, изменённая",["porfirit"]],
+   ["светлая, флюидальная, вкрапленники кварца",["riolit"]],["серая, вкрапленники плагиоклаза + немного кварца",["dacit"]],["розовая/бурая плотная, округлые зёрна кварца",["kv_porfir"]],["светлая, плотная, как кремень, без вкрапленников",["felzit"]],
+   ["светлая, шершавая, кварца нет",["trahit"]],["красно-бурая, вкрапленники ортоклаза, без кварца",["ortofir"]],["зеленовато-серая, раскалывается на звенящие плитки",["fonolit"]]]],
+ ["Зёрна видны (интрузивная). Есть кварц — серые стекловатые зёрна без спайности?",[
+   ["кварц + розовый КПШ + немного биотита",["granit"]],["круглые овоиды КПШ в белой кайме",["granit_rapakivi"]],["кварц + белый плагиоклаз, без розового",["plagiogranit"]],
+   ["кварца < 25 %, плагиоклаза больше КПШ, больше тёмных",["granodiorit"]],["немного кварца, плагиоклаз и тёмные, нет КПШ",["kv_diorit"]],
+   ["вкрапленники в мелкозернистой массе",["granit_porfir"]],["гигантские кристаллы, пластины слюды",["pegmatit"]],["кварцевые «буквы» в полевом шпате",["pism_granit"]],["светлая мелкая сахаровидная жилка",["aplit"]]]],
+ ["Кварца нет, порода светлая или пёстрая?",[
+   ["розовый КПШ преобладает, тёмных немного",["sienit"]],["есть серый жирный нефелин",["nef_sienit"]],["КПШ и плагиоклаз поровну",["monzonit"]],
+   ["белый плагиоклаз + чёрная роговая обманка (2–3 : 1)",["diorit"]],["почти один плагиоклаз",["anortozit"]],["тёмный плагиоклаз с синей иризацией",["labradorit"]],
+   ["нефелин + зелёный пироксен, без полевого шпата",["iyolit"]],["вскипает с HCl, с магнетитом и апатитом",["karbonatit"]]]],
+ ["Тёмная: пироксен (или роговая обманка) + плагиоклаз?",[
+   ["крупнозернистая, ~ поровну тёмного и светлого",["gabbro"]],["пироксен с бронзовым отливом",["norit"]],["светлый плагиоклаз с тёмными пятнами оливина",["troktolit"]],
+   ["среднезернистая, палочки плагиоклаза в пироксене",["gabbro_diabaz"]],["мелкие тёмные дайки с блёстками слюды",["lamprofir"]]]],
+ ["Почти нет светлых минералов, тяжёлая (ультраосновная)?",[
+   ["зелёный оливин почти целиком",["dunit"]],["оливин + пироксен",["peridotit"]],["пироксен почти целиком",["piroksenit"]],["роговая обманка почти целиком",["gornblendit"]],
+   ["брекчия с пиропом и хромдиопсидом",["kimberlit"]]]]];
+const CMP=[
+ {t:"Гранит · сиенит · гранодиорит · диорит",ids:["granit","sienit","granodiorit","diorit"],tip:"Сначала ищи кварц. Есть много — гранит; меньше 25 % и больше тёмных — гранодиорит. Нет кварца и много розового КПШ — сиенит; белый плагиоклаз + роговая обманка — диорит."},
+ {t:"Габбро · диорит · норит · анортозит",ids:["gabbro","diorit","norit","anortozit"],tip:"Габбро темнее диорита: в нём пироксен и примерно половина тёмных. Норит — тот же габбро, но пироксен бронзовый. Анортозит — почти один плагиоклаз."},
+ {t:"Базальт · андезит · диабаз · риолит",ids:["bazalt","andezit","diabaz","riolit"],tip:"Цвет и вес: базальт чёрный и тяжёлый; андезит серый, с вкрапленниками; диабаз зеленовато-чёрный, в лупу офитовый; риолит светлый, флюидальный, с кварцем."},
+ {t:"Обсидиан · пехштейн · перлит · пемза · шлак",ids:["obsidian","pehshtein","perlit","pemza","shlak"],tip:"Все стёкла. Обсидиан — яркий стеклянный блеск. Пехштейн — смоляной. Перлит — рассыпается на шарики. Пемза — светлая губка, плавает. Шлак — тёмная губка, тонет."},
+ {t:"Дунит · перидотит · пироксенит · горнблендит",ids:["dunit","peridotit","piroksenit","gornblendit"],tip:"Ультраосновные: смотри на главный тёмный минерал. Зелёный оливин без спайности — дунит; оливин + пироксен — перидотит; пироксен со спайностью 90° — пироксенит; длинные иглы амфибола — горнблендит."},
+ {t:"Сиенит · нефелиновый сиенит · ийолит",ids:["sienit","nef_sienit","iyolit"],tip:"Нефелин — серый с жирным блеском, без спайности, разлагается в HCl. Есть нефелин и полевой шпат — нефелиновый сиенит; нефелин + пироксен без полевого шпата — ийолит."},
+ {t:"Порфировые: гранит-порфир · кварцевый порфир · ортофир · порфирит",ids:["granit_porfir","kv_porfir","ortofir","porfirit"],tip:"Вкрапленники кварца есть — гранит-порфир (зернистая основная масса) или кварцевый порфир (плотная основная масса). Нет кварца: розовые вкрапленники КПШ — ортофир; плагиоклаз и роговая обманка в зеленоватой массе — порфирит."},
+ {t:"Туф · игнимбрит · вулканическая брекчия · пемза",ids:["tuf","ignimbrit","vulk_brekchiya","pemza"],tip:"Пирокластика: туф лёгкий, пористый, обломки мелкие; игнимбрит плотный, со сплющенными линзами стекла; брекчия — крупные угловатые обломки; пемза — однородная губка."},
+ {t:"Пегматит · письменный гранит · аплит · гранит",ids:["pegmatit","pism_granit","aplit","granit"],tip:"Жильные: пегматит — гигантские кристаллы; письменный гранит — кварцевые «буквы»; аплит — мелкий сахар без тёмных; гранит — средние зёрна с биотитом."}];
+const GLOSS=[
+ ["Абиссальные породы","глубинные интрузивные"],["Афанитовая структура","скрытокристаллическая, зёрна не видны глазом"],["Батолит","крупный интрузивный массив (> 100 км²)"],
+ ["Вкрапленники","крупные кристаллы в более мелкой основной массе"],["Гипабиссальные","застывшие на небольшой глубине (дайки, силлы)"],["Дайка","плитообразное интрузивное тело, секущее слои"],
+ ["Девитрификация","раскристаллизация вулканического стекла со временем"],["Ксенолит","обломок чужой породы, захваченный магмой"],["Кумулат","порода из кристаллов, осевших на дне магматической камеры"],
+ ["Лакколит","грибовидная интрузия, приподнявшая кровлю"],["Лейкократовые","светлые, мало тёмных минералов"],["Лополит","чашеобразная интрузия"],
+ ["Магма","силикатный расплав с газами внутри Земли"],["Лава","магма, излившаяся на поверхность"],["Меланократовые","тёмные, много тёмных минералов"],
+ ["Миндалина","газовая пустота в лаве, заполненная вторичными минералами"],["Некк","застывшее жерло вулкана"],["Нормальный (известково-щелочной) ряд","породы с обычным количеством щелочей"],
+ ["Офитовая структура","лейсты плагиоклаза, промежутки заполнены пироксеном (диабаз)"],["Палеотипные","древние изменённые эффузивы (диабаз, порфирит)"],["Кайнотипные","молодые свежие эффузивы (базальт, андезит)"],
+ ["Порфировая структура","вкрапленники в нераскристаллизованной основной массе"],["Порфировидная структура","крупные кристаллы в зернистой основной массе"],["Пирокластика","обломки, выброшенные при извержении"],
+ ["Силл","пластовая интрузия, параллельная слоям"],["Тефра","рыхлый пирокластический материал"],["Трахитоидная текстура","параллельное расположение табличек полевого шпата"],
+ ["Флюидальная текстура","полосы течения в лаве"],["Цветной индекс","% тёмных минералов в породе"],["Шток","интрузивный массив до 100 км²"],["Щелочной ряд","породы с повышенным Na₂O + K₂O, часто с нефелином"],
+ ["Экструзия","вязкая лава, выдавленная в виде купола"],["Эффузивные","излившиеся на поверхность"],["Ряд Боуэна","порядок кристаллизации минералов из магмы"],["TAS","диаграмма SiO₂ — (Na₂O+K₂O) для классификации эффузивов"]];
+const PLAN=[
+ {t:"Основа",m:"2,5 ч",goal:"Таблица классификации по памяти, 8 главных пород узнаю по фото.",blocks:[
+  {h:"Теория",tm:"60 мин",tasks:["<a href='#otvet'>Как отвечать</a>: план из 10 пунктов и пример про гранит","<a href='#chto'>Что это</a>: интрузивные vs эффузивные, палеотипные, ряд Боуэна","<a href='#str'>Структуры и текстуры</a>: размер зёрен (>5, 2–5, <2 мм), порфировая vs порфировидная","<a href='#min'>Минералы в породе</a>: кварц, КПШ, плагиоклаз, биотит, роговая обманка, пироксен, оливин"]},
+  {h:"Главная таблица",tm:"40 мин",tasks:["<a href='#klass'>Классификация</a>: перерисовать таблицу нормального ряда 3 раза — глядя, подглядывая, по памяти","Пары «глубинная — излившаяся»: гранит–риолит, диорит–андезит, габбро–базальт, сиенит–трахит"]},
+  {h:"Первые породы",tm:"50 мин",tasks:["Карточки: гранит, гранодиорит, диорит, габбро, риолит, андезит, базальт, дунит — фото, «Как узнать», «Не спутай» вслух","<a href='#trenazher'>Тренажёр</a> «По фото», 20 попыток"]}]},
+ {t:"Нормальный ряд целиком",m:"2,5 ч",goal:"Все кислые, средние, основные и ультраосновные узнаю по фото на 60 %.",blocks:[
+  {h:"Кислые",tm:"50 мин",tasks:["Гранит, рапакиви, плагиогранит, гранодиорит, гранит-порфир, риолит, дацит, кварцевый порфир, фельзит","«Не перепутать»: «Порфировые»"]},
+  {h:"Средние и основные",tm:"50 мин",tasks:["Диорит, кварцевый диорит, андезит, порфирит; габбро, норит, троктолит, анортозит, лабрадорит, габбро-диабаз, диабаз, базальт","«Не перепутать»: «Габбро · диорит · норит · анортозит», «Базальт · андезит · диабаз · риолит»"]},
+  {h:"Тренажёр",tm:"50 мин",tasks:["«По фото»: кислые + средние + основные, 40 попыток"]}]},
+ {t:"Ультраосновные, щелочные, жильные",m:"2,5 ч",goal:"Все группы по фото на 60 %+.",blocks:[
+  {h:"Ультраосновные",tm:"40 мин",tasks:["Дунит, перидотит, пироксенит, горнблендит, кимберлит, пикрит, коматиит","«Не перепутать»: ультраосновные"]},
+  {h:"Щелочные и жильные",tm:"50 мин",tasks:["Сиенит, монцонит, трахит, ортофир, нефелиновый сиенит, фонолит, ийолит, карбонатит","Пегматит, письменный гранит, аплит, лампрофир"]},
+  {h:"Тренажёр",tm:"50 мин",tasks:["«По фото»: все группы, 40 попыток","«По признакам»: 15 попыток"]}]},
+ {t:"Вулканы и стёкла",m:"2 ч",goal:"Пирокластика и стёкла без ошибок.",blocks:[
+  {h:"Пирокластика и стёкла",tm:"50 мин",tasks:["<a href='#zaleg'>Формы залегания</a> — нарисовать разрез вулкана с батолитом, дайкой, силлом, лакколитом","Пепел, лапилли, бомба, туф, игнимбрит, вулканическая брекчия; обсидиан, пехштейн, перлит, пемза, шлак, миндалекаменный базальт","«Не перепутать»: стёкла и пирокластика"]},
+  {h:"Определитель",tm:"40 мин",tasks:["<a href='#key'>Определитель</a>: пройти все ветки, проговорить алгоритм вслух"]},
+  {h:"Тренажёр",tm:"30 мин",tasks:["Все группы «По фото», 30 попыток. Контроль: 70 %+"]}]},
+ {t:"Говорить",m:"2,5 ч",goal:"Любую породу рассказываю на 7+ пунктов плана.",blocks:[
+  {h:"Детали",tm:"40 мин",tasks:["Читать в карточках «Образование», «Залегание», «Где», «Фишка»","<a href='#spb'>Камень Петербурга</a>: 5 примеров"]},
+  {h:"Устно",tm:"80 мин",tasks:["Тренажёр «Расскажи всё»: 15 пород вслух по 3–4 минуты","Сверить с карточкой: «знал / забыл часть»"]},
+  {h:"Финал",tm:"30 мин",tasks:["<a href='#slides'>Слайды</a>: пролистать все","Таблица классификации по памяти без ошибок"]}]}];
+const SLIDES=[["L4_01", "Содержание: магматические породы"], ["L4_02", "Определение магматических пород"], ["L4_03", "Структуры пород: полнокристаллическая, порфировая, стекловатая"], ["L4_04", "Текстуры"], ["L4_05", "Эффузивные, гипабиссальные, абиссальные: разрез вулкана"], ["L4_06", "Интрузивные и эффузивные породы: структуры и текстуры"], ["L4_07", "Классификация по SiO₂"], ["L4_08", "Таблица пород нормального ряда"], ["L4_09", "Ультраосновные: дуниты, перидотиты, пироксениты"], ["L4_10", "Основные: габбро, базальт"], ["L4_11", "Средние: диорит, андезит"], ["L4_12", "Кислые: гранит, гранодиорит, обсидиан, пемза"], ["L4_13", "TAS-диаграмма эффузивных пород"], ["L4_14", "TAS-диаграмма (интрузивные аналоги)"], ["L4_15", "Щелочной ряд: сиениты, трахиты, нефелиновые сиениты, фонолиты"], ["L4_16", "Карбонатиты, Олдоиньо-Ленгаи"], ["L4_17", "Пегматит"], ["L4_18", "Вулканогенно-обломочные (пирокластические) породы"]];
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const byId=Object.fromEntries(R.map(r=>[r.id,r]));
+const sw=g=>`<span class="sw" aria-hidden="true"><svg viewBox="0 0 26 18" preserveAspectRatio="none"><rect width="26" height="18" fill="url(#p-${g})"/></svg></span>`;
+const store={get(k,d){try{const v=localStorage.getItem(SITE+"_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(SITE+"_"+k,JSON.stringify(v))}catch(e){}}};
+const capOf=(r,p)=>p.own?`${r.n} · твой образец с занятия (№ ${p.s} в списке)`:`${r.n} · фото: ${p.a||"Wikimedia Commons"}, ${p.l||""}`;
+
+/* колонка в шапке */
+$("#column").innerHTML=Object.keys(GROUPS).map((g,i)=>`<svg class="${i%3==0?'th':''}" viewBox="0 0 92 30" preserveAspectRatio="none" role="img" aria-label="${GROUPS[g].n}"><rect width="92" height="30" fill="url(#p-${g})"/></svg>`).join("");
+const ownN=Object.values(P).reduce((a,v)=>a+v.filter(p=>p.own).length,0);
+$("#meta").textContent=`${R.length} пород · ${R.filter(r=>(P[r.id]||[]).length).length} с фото · ${Object.values(P).reduce((a,v)=>a+v.length,0)} фотографий`+(ownN?` (из них ${ownN} твоих)`:"");
+
+/* лайтбокс с листанием */
+let lbList=[],lbI=0;
+function lbShow(){const it=lbList[lbI];$("#lbimg").src=it.src;$("#lbcap").textContent=it.cap+(lbList.length>1?`  ·  ${lbI+1} / ${lbList.length}`:"");$("#lbprev").hidden=$("#lbnext").hidden=lbList.length<2}
+function lb(list,i){lbList=list;lbI=i||0;lbShow();$("#lb").hidden=false}
+$("#lb").onclick=e=>{if(e.target.closest(".lbnav"))return;$("#lb").hidden=true};
+$("#lbprev").onclick=()=>{lbI=(lbI-1+lbList.length)%lbList.length;lbShow()};
+$("#lbnext").onclick=()=>{lbI=(lbI+1)%lbList.length;lbShow()};
+document.addEventListener("keydown",e=>{if($("#lb").hidden)return;if(e.key==="Escape")$("#lb").hidden=true;if(e.key==="ArrowLeft")$("#lbprev").click();if(e.key==="ArrowRight")$("#lbnext").click()});
+document.addEventListener("click",e=>{const im=e.target.closest("[data-lb]");if(!im)return;
+  if(im.dataset.rock){const r=byId[im.dataset.rock];lb((P[r.id]||[]).map(p=>({src:"img/"+p.f,cap:capOf(r,p)})),+im.dataset.i);return}
+  lb([{src:im.src||im.dataset.src,cap:im.dataset.cap||im.alt||""}],0)});
+
+/* карточки */
+function photoHTML(r,limit){const all=P[r.id]||[],ph=all.slice(0,limit||3);
+  if(!ph.length)return `<div class="nophoto">Фото нет.<br>Узнавай по признакам ниже.</div>`;
+  const more=all.length-ph.length;
+  return `<div class="gal">${ph.map((p,i)=>`<div class="gi"><img loading="lazy" src="img/${p.f}" alt="${esc(r.n)}" data-lb data-rock="${r.id}" data-i="${i}">${p.own?`<span class="own">твой образец</span>`:""}${more>0&&i===ph.length-1?`<button class="more" data-lb data-rock="${r.id}" data-i="${i+1}">+${more} фото</button>`:""}</div>`).join("")}</div>`}
+function cardHTML(r){
+  return `<article class="card" id="r-${r.id}" data-g="${r.g}">${photoHTML(r)}<div class="cbody">
+  <div class="chead">${sw(r.g)}<div style="min-width:0"><div class="gname">${esc(GROUPS[r.g].n)} · ${esc(FACIES[r.f])}</div><h3>${esc(r.n)}</h3></div></div>
+  <div class="syn">${esc(r.syn)}</div>
+  <dl class="kv"><dt>Класс</dt><dd>${esc(r.cls)}</dd><dt>${LABELS.x}</dt><dd>${esc(r.x)}</dd><dt>Состав</dt><dd>${esc(r.comp)}</dd><dt>Структура</dt><dd>${esc(r.str)}</dd><dt>Текстура</dt><dd>${esc(r.tex)}</dd><dt>Цвет</dt><dd>${esc(r.col)}</dd></dl>
+  <div class="hcl"><b>${LABELS.test}:</b> ${esc(r.test)}</div>
+  <div class="how"><b>Как узнать.</b> ${esc(r.diag)}</div>
+  <div class="conf"><b>Не спутай.</b> ${esc(r.conf)}</div>
+  <dl class="kv"><dt>Образование</dt><dd>${esc(r.gen)}</dd></dl>
+  <details><summary>Остальное: залегание, разновидности, применение, где</summary><dl class="kv">
+   <dt>Залегание</dt><dd>${esc(r.occ)}</dd><dt>Разновидн.</dt><dd>${esc(r.vars)}</dd><dt>Применение</dt><dd>${esc(r.use)}</dd><dt>Где</dt><dd>${esc(r.loc)}</dd><dt>Фишка</dt><dd>${esc(r.extra)}</dd></dl></details>
+  </div></article>`}
+let fG=new Set(),fF=new Set(),fOwn=false;
+function renderCards(){const q=$("#q").value.trim().toLowerCase().replace(/ё/g,"е");
+  const list=R.filter(r=>(!fG.size||fG.has(r.g))&&(!fF.size||fF.has(r.f))&&(!fOwn||(P[r.id]||[]).some(p=>p.own))&&(!q||Object.values(r).join(" ").toLowerCase().replace(/ё/g,"е").includes(q)));
+  $("#cards").innerHTML=list.map(cardHTML).join("")||"<p>Ничего не найдено.</p>";$("#count").textContent=`Показано ${list.length} из ${R.length}`}
+$("#fgroup").insertAdjacentHTML("beforeend",Object.entries(GROUPS).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="false">${sw(k)}${esc(v.n)}</button>`).join(""));
+$("#ffac").insertAdjacentHTML("beforeend",Object.entries(FACIES).map(([k,v])=>`<button class="chip plain" data-f="${k}" aria-pressed="false">${esc(v)}</button>`).join("")+(ownN?`<button class="chip plain" data-own="1" aria-pressed="false">Только мои образцы</button>`:""));
+$("#fgroup").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const g=b.dataset.g;fG.has(g)?fG.delete(g):fG.add(g);b.setAttribute("aria-pressed",fG.has(g));renderCards()});
+$("#ffac").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.own){fOwn=!fOwn;b.setAttribute("aria-pressed",fOwn)}else{const f=b.dataset.f;fF.has(f)?fF.delete(f):fF.add(f);b.setAttribute("aria-pressed",fF.has(f))}renderCards()});
+$("#q").addEventListener("input",renderCards);renderCards();
+function goRock(id){fG.clear();fF.clear();fOwn=false;document.querySelectorAll("#fgroup .chip,#ffac .chip").forEach(b=>b.setAttribute("aria-pressed","false"));$("#q").value="";renderCards();
+  const el=document.getElementById("r-"+id);if(!el)return;el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1800)}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-go]");if(p){e.preventDefault();goRock(p.dataset.go)}});
+const pill=i=>byId[i]?`<button class="pill" data-go="${i}">${esc(byId[i].n)}</button>`:esc(i);
+const pills=ids=>ids.map(pill).join(" ");
+document.querySelectorAll("[data-pills]").forEach(el=>{el.innerHTML=pills(el.dataset.pills.split(" "))});
+
+/* определитель */
+$("#keybox").innerHTML=KEY.map(([q,arr],i)=>`<div class="kq"><div class="q"><span class="n">${i+1}</span>${esc(q)}</div><ul>${arr.map(([t,ids])=>`<li>${esc(t)}${ids.length?` <span class="go">→</span> ${pills(ids)}`:""}</li>`).join("")}</ul></div>`).join("");
+
+/* сравнения */
+$("#cmp").innerHTML=CMP.map(c=>`<div><h3>${esc(c.t)}</h3><div class="note"><p>${esc(c.tip)}</p></div>
+ <div class="tw"><table><tr><th>Порода</th><th>${LABELS.test}</th><th>Как узнать</th></tr>${c.ids.map(i=>{const r=byId[i];return `<tr><td><button class="pill" data-go="${i}">${esc(r.n)}</button></td><td>${esc(r.test)}</td><td>${esc(r.diag)}</td></tr>`}).join("")}</table></div></div>`).join("");
+
+/* слайды, словарь, авторы фото */
+$("#slgrid").innerHTML=SLIDES.map(([f,c])=>`<figure><img loading="lazy" src="img/sl/${f}.jpg" alt="${esc(c)}" data-lb data-cap="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join("");
+$("#gl").innerHTML=GLOSS.sort((a,b)=>a[0].localeCompare(b[0],"ru")).map(([a,b])=>`<div><b>${esc(a)}</b> — ${esc(b)}</div>`).join("");
+$("#credits").innerHTML=Object.entries(P).flatMap(([k,v])=>v.filter(p=>!p.own).map(p=>`<div>${esc((byId[k]||{n:k}).n)}: <a href="${esc(p.u)}" target="_blank" rel="noopener">${esc(p.a||"автор")}</a>, ${esc(p.l)}</div>`)).join("");
+
+/* ---------- план ---------- */
+let pdone=store.get("plan",{});
+function renderPlan(){let n=0,d=0;
+ $("#planbox").innerHTML=PLAN.map((day,i)=>`<details class="day" ${i===0?"open":""}><summary><span class="dn">${i+1}</span><span class="dt">${esc(day.t)}</span><span class="dm">${esc(day.m)}</span></summary><div class="dbody">
+  ${day.blocks.map((b,j)=>`<div class="blk"><h4>${esc(b.h)}<span class="tm">${esc(b.tm)}</span></h4>${b.tasks.map((tk,k)=>{const id=`${i}-${j}-${k}`;n++;if(pdone[id])d++;return `<label class="task ${pdone[id]?"done":""}"><input type="checkbox" data-id="${id}" ${pdone[id]?"checked":""}><span>${tk}</span></label>`}).join("")}</div>`).join("")}
+  <div class="goal"><b>Итог дня:</b> ${esc(day.goal)}</div></div></details>`).join("");
+ $("#pbar").style.width=(n?100*d/n:0)+"%";$("#pcount").textContent=`Сделано ${d} из ${n} пунктов`}
+renderPlan();
+$("#planbox").addEventListener("change",e=>{const c=e.target.closest("input[data-id]");if(!c)return;pdone[c.dataset.id]=c.checked;store.set("plan",pdone);
+ c.closest(".task").classList.toggle("done",c.checked);const all=document.querySelectorAll("#planbox input[data-id]"),dn=[...all].filter(x=>x.checked).length;$("#pbar").style.width=100*dn/all.length+"%";$("#pcount").textContent=`Сделано ${dn} из ${all.length} пунктов`});
+
+/* ---------- тренажёр ---------- */
+const norm=s=>s.toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9 ]/g," ").replace(/\s+/g," ").trim();
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){let c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const STOP=new Set(["и","порода","сланец","гранит","базальт","скарн","гнейс","кварцит","из","с","по","др","с","кристаллический"]);
+function aliases(r){const raw=[r.n,...r.syn.split(/[,;]/)].flatMap(s=>s.split(/\(|\)| и |·/)).map(norm).filter(s=>s.length>2);return [...new Set(raw)]}
+function isRight(ans,r){const a=norm(ans);if(a.length<3)return false;
+  for(const al of aliases(r)){if(a===al)return true;const tol=al.length>=8?2:al.length>=5?1:0;if(lev(a,al)<=tol)return true;
+    if(al.includes(a)&&a.length>=5&&!STOP.has(a)&&!R.some(o=>o!==r&&aliases(o).some(x=>x.includes(a))))return true;}
+  const toks=norm(r.n).split(" ").filter(t=>t.length>=4&&!STOP.has(t));const words=a.split(" ");
+  return toks.length>0&&toks.every(t=>words.some(w=>lev(w.slice(0,t.length+1),t)<=(t.length>=8?2:1)||lev(w,t)<=(t.length>=8?2:1)))&&words.length<=toks.length+2}
+let mode="photo",qG=new Set(Object.keys(GROUPS)),qOwn=false,cur=null,curPh=0,answered=false;
+let sc=store.get("sc",{ok:0,all:0}),miss=store.get("miss",{});
+const phPool=r=>(P[r.id]||[]).filter(p=>!qOwn||p.own);
+function pool(){return R.filter(r=>qG.has(r.g)&&(mode!=="photo"||phPool(r).length))}
+function pick(){const p=pool();if(!p.length)return null;const w=p.map(r=>1+3*(miss[r.id]||0));let t=Math.random()*w.reduce((a,b)=>a+b,0);
+  for(let i=0;i<p.length;i++){t-=w[i];if(t<=0&&p[i]!==cur)return p[i]}return p[(p.indexOf(cur)+1)%p.length]}
+function mask(txt,r){let s=txt;aliases(r).concat(norm(r.n).split(" ").filter(t=>t.length>=5)).forEach(al=>{const stem=al.slice(0,Math.max(4,al.length-2));if(stem.length<4)return;s=s.replace(new RegExp(stem.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[а-яё]*","gi"),"…")});return s}
+function score(){$("#qscore").textContent=`Верно ${sc.ok} из ${sc.all}`+(sc.all?` · ${Math.round(100*sc.ok/sc.all)} %`:"")}
+function next(){cur=pick();answered=false;const b=$("#qbody");if(!cur){b.innerHTML=`<p style="margin-top:14px">Нет пород под эти условия: включи больше групп${qOwn?" или сними «только мои фото»":""}.</p>`;return}
+  if(mode==="oral"){b.innerHTML=`<div style="margin-top:14px"><div class="eyebrow">Образец</div><div class="oral">${esc(cur.n)}</div>${photoHTML(cur,2)}
+   <p style="margin-top:12px">Расскажи вслух по плану, потом открой карточку и проверь себя:</p><ul class="checklist">${ORAL.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+   <div class="qform"><button class="btn" id="qshow">Показать карточку</button></div><div class="qres" id="qres"></div></div>`;
+   $("#qshow").onclick=()=>reveal(null);return}
+  let left="";if(mode==="photo"){const ph=phPool(cur);const p=ph[Math.floor(Math.random()*ph.length)];left=`<div class="qimg"><img src="img/${p.f}" alt="Образец для определения" data-lb data-cap="Образец для определения"></div>`}
+  const hint=mode==="photo"?`<dl><dt>Подсказка</dt><dd><button class="pill" id="qhint">показать группу</button></dd></dl>`:
+   `<dl><dt>Цвет</dt><dd>${esc(mask(cur.col,cur))}</dd><dt>Структура</dt><dd>${esc(mask(cur.str,cur))}</dd><dt>Текстура</dt><dd>${esc(mask(cur.tex,cur))}</dd><dt>${LABELS.test}</dt><dd>${esc(mask(cur.test,cur))}</dd><dt>Признаки</dt><dd>${esc(mask(cur.diag,cur))}</dd></dl>`;
+  b.innerHTML=`<div class="qstage" style="${mode==="desc"?"grid-template-columns:1fr":""}">${left}<div class="qtext"><div class="eyebrow" style="margin-bottom:8px">${mode==="photo"?"Что это за порода?":"Определи породу по описанию"}</div>${hint}
+   <form class="qform" id="qf" autocomplete="off"><input type="text" id="qin" placeholder="Название породы" aria-label="Название породы"><button class="btn" type="submit">Проверить</button><button class="btn ghost" type="button" id="qgive">Не знаю</button></form><div class="qres" id="qres"></div></div></div>`;
+  const h=$("#qhint");if(h)h.onclick=()=>{h.outerHTML=`${esc(GROUPS[cur.g].n)} · ${esc(FACIES[cur.f])}`};
+  $("#qf").onsubmit=e=>{e.preventDefault();if(answered)return next();const v=$("#qin").value;if(!v.trim())return;reveal(isRight(v,cur),v)};
+  $("#qgive").onclick=()=>reveal(false,"");setTimeout(()=>{try{$("#qin").focus({preventScroll:true})}catch(e){}},0)}
+function grade(ok){sc.all++;if(ok){sc.ok++;if(miss[cur.id])miss[cur.id]=Math.max(0,miss[cur.id]-1)}else miss[cur.id]=(miss[cur.id]||0)+1;store.set("sc",sc);store.set("miss",miss);score()}
+function reveal(ok,ans){if(answered)return;answered=true;const res=$("#qres");
+  const card=`<div class="qcard">${cardHTML(cur).replace(/<article[^>]*>/,"<div>").replace(/<\/article>$/,"</div>")}</div>`;
+  if(ok===null){res.innerHTML=`<div class="frow"><span>Всё рассказал?</span><button class="btn good" id="qy">Знал всё</button><button class="btn bad" id="qn">Забыл часть</button></div>${card}`;
+    $("#qy").onclick=()=>{grade(true);next()};$("#qn").onclick=()=>{grade(false);next()};return}
+  res.innerHTML=(ok?`<p class="ok">Верно: ${esc(cur.n)}</p>`:`<p class="no">${ans?`«${esc(ans)}» — нет. `:""}Это ${esc(cur.n)}.</p>`)+
+   `<div class="frow"><button class="btn" id="qgo">Дальше</button><button class="btn ghost" id="qflip">${ok?"На самом деле не знал":"Я написал правильно"}</button></div>${card}`;
+  let fin=ok;grade(ok);
+  $("#qflip").onclick=()=>{sc.all--;if(fin)sc.ok--;fin=!fin;grade(fin);$("#qflip").disabled=true;$("#qflip").textContent="Исправлено"};
+  $("#qgo").onclick=next}
+$("#qmode").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;mode=b.dataset.m;document.querySelectorAll("#qmode .chip").forEach(x=>x.setAttribute("aria-pressed",x===b));next()});
+$("#qgroup").insertAdjacentHTML("beforeend",Object.entries(GROUPS).map(([k,v])=>`<button class="chip" data-g="${k}" aria-pressed="true">${sw(k)}${esc(v.n)}</button>`).join("")+(ownN?`<button class="chip plain" data-own="1" aria-pressed="false">Только мои фото</button>`:""));
+$("#qgroup").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;if(b.dataset.own){qOwn=!qOwn;b.setAttribute("aria-pressed",qOwn)}else{const g=b.dataset.g;qG.has(g)?qG.delete(g):qG.add(g);b.setAttribute("aria-pressed",qG.has(g))}next()});
+$("#qskip").onclick=next;$("#qreset").onclick=()=>{sc={ok:0,all:0};miss={};store.set("sc",sc);store.set("miss",miss);score()};
+score();next();
+
+</script>
+
+</body>
+</html>
